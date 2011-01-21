@@ -9,7 +9,7 @@ $ ./pypy/test_all.py lib-python/2.7.0/test/test_complex.py --pypy=/path/to/pypy-
 
 3. pick something you think you can fix
 
-4. add an app level test that highlights the *specific* failure (that will be in somewhere like pyoy/objspace/std/test/test_something.py )
+4. add an app level test that highlights the *specific* failure (that will be in somewhere like pypy/objspace/std/test/test_something.py )
 
 5. running app level tests with py.test is fast - so you can see when you fix it
 
