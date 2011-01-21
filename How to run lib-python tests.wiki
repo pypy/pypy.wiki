@@ -2,7 +2,7 @@
 
 1. get the latest translated PyPy from the [[http://buildbot.pypy.org/nightly/trunk/|nightly build]]
 
-2. run the failing test with the pre-built PyPy, e.g.:
+2. run  from inside a checkout the failing test with the pre-built PyPy, e.g.:
 {{{
 $ ./pypy/test_all.py lib-python/2.7.0/test/test_complex.py --pypy=/path/to/pypy-c
 }}}
