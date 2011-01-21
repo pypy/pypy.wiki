@@ -11,6 +11,9 @@ $ ./pypy/test_all.py lib-python/2.7.0/test/test_complex.py --pypy=/path/to/pypy-
 
 4. add an app level test that highlights the *specific* failure (that will be in somewhere like pypy/objspace/std/test/test_something.py )
 
-5. running app level tests with py.test is fast - so you can see when you fix it
+5. running app level tests with py.test is fast - so you can see when you fix it. Running the test you have written (on top of CPython) will be a command like:
+{{{
+$ py/bin/py.test pypy/objspace/std/test/test_something.py
+}}}
 
 6. *eventually* run a full translate so you can see that you didn't break pypy and if you really fixed the problem.
