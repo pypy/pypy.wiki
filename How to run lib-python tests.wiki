@@ -1,11 +1,16 @@
 == How to run lib-python tests ==
 
-# get the latest translated PyPy from the [[http://buildbot.pypy.org/nightly/trunk/|nightly build]]
-# run the failing test with the pre-built PyPy, e.g.:
+1. get the latest translated PyPy from the [[http://buildbot.pypy.org/nightly/trunk/|nightly build]]
+
+2. run the failing test with the pre-built PyPy, e.g.:
 {{{
 $ ./pypy/test_all.py lib-python/2.7.0/test/test_complex.py --pypy=/path/to/pypy-c
 }}}
-# pick something you think you can fix
-# add an app level test that highlights the *specific* failure (that will be in somewhere like pyoy/objspace/std/test/test_something.py )
-# running app level tests with py.test is fast - so you can see when you fix it
-# *eventually* run a full translate so you can see that you didn't break pypy and if you really fixed the problem.
+
+3. pick something you think you can fix
+
+4. add an app level test that highlights the *specific* failure (that will be in somewhere like pyoy/objspace/std/test/test_something.py )
+
+5. running app level tests with py.test is fast - so you can see when you fix it
+
+6. *eventually* run a full translate so you can see that you didn't break pypy and if you really fixed the problem.
