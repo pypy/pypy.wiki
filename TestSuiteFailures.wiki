@@ -34,7 +34,7 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_doctest
 
-* test_extcall
+* test_extcall: CPython exception messages contain the name of the called function; This is not always easy with PyPy, because some of the arguments processing is made when the function is not yet available.
 
 * test_fcntl
 
