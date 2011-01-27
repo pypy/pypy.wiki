@@ -22,11 +22,11 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_cpickle: the C module cPickle has a very specific "fast" mode, which does not have a memo, but still detects recursion. IMO, this test should be skipped until PyPy implements a real cPickle module.
 
-* test_cprofile: in {{{pypy/objspace/std/callmethod.py}}}, the CALL_METHOD opcode should call {{{space.call_args_and_c_profile}}} when the frame is being profiled, like it's already done in {{{pypy/interpreter/pyopcode.py}}}
+* test_cprofile: FIXED? In {{{pypy/objspace/std/callmethod.py}}}, the CALL_METHOD opcode should call {{{space.call_args_and_c_profile}}} when the frame is being profiled, like it's already done in {{{pypy/interpreter/pyopcode.py}}}
 
 * test_ctypes
 
-* test_decimal
+* test_decimal FIXED?
 
 * test_descrtut
 
@@ -64,7 +64,7 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_memoryio
 
-* test_memoryview
+* test_memoryview: FIXED?
 
 * test_peepholer
 
@@ -86,7 +86,7 @@ assert locals_dict['a'] == 3
 
 * test_pkg
 
-* test_pprint
+* test_pprint: relies on the precise ordering of frozenset(frozenset([0]), frozenset([1]))
 
 * test_profile
 
@@ -116,7 +116,7 @@ assert locals_dict['a'] == 3
 
 * test_sysconfig
 
-* test_trace
+* test_trace: Calls test_pprint, which has failures itself.
 
 * test_types
 
