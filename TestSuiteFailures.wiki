@@ -54,7 +54,7 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_json
 
-* test_lib2to3
+* test_lib2to3: probably a sys.stdout.flush() missing somewhere in app_main.py
 
 * test_linecache
 
