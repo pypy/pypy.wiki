@@ -26,7 +26,7 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_ctypes
 
-* test_decimal: in CPython, longs which have the same remainder modulo {{{2**64-1}}} have the same hash value; it's not the case with pypy, for some obscure reason. I discovered that if we change the value of SHIFT in {{{pypy/rlib/rbigint.py}}} then {{{hash(1230*10**1000)}}} is identical to CPython. Any value lower than 28 seems to fit. obscure.
+* test_decimal
 
 * test_descrtut
 
