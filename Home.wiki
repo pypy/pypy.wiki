@@ -3,3 +3,5 @@
 * [[How%20to%20run%20lib-python%20tests|How to run lib-python tests]]
 
 * [[TestSuiteFailures|Comments on the failures in PyPy test suite]]
+
+* [[https://bitbucket.org/pypy/compatibility/wiki/Home | PyPy Compatibility Wiki]]
