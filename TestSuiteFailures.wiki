@@ -56,7 +56,7 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_lib2to3: probably a sys.stdout.flush() missing somewhere in app_main.py
 
-* test_linecache
+* test_linecache: The test suite is split in two directories, and some functions looks for files in {{{modified-2.7.0}}}.
 
 * test_list: Fails only with the Ojit-no-jit buildbot, no clue why.
 
