@@ -22,11 +22,9 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_cpickle: the C module cPickle has a very specific "fast" mode, which does not have a memo, but still detects recursion. IMO, this test should be skipped until PyPy implements a real cPickle module.
 
-* test_cprofile: FIXED? In {{{pypy/objspace/std/callmethod.py}}}, the CALL_METHOD opcode should call {{{space.call_args_and_c_profile}}} when the frame is being profiled, like it's already done in {{{pypy/interpreter/pyopcode.py}}}
+* test_cprofile
 
 * test_ctypes
-
-* test_decimal FIXED?
 
 * test_descrtut
 
@@ -64,8 +62,6 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_memoryio
 
-* test_memoryview: FIXED?
-
 * test_peepholer
 
 * test_pickle: Failure is related to incorrect handling of __builtins__ (aka "restricted mode"):
@@ -88,13 +84,9 @@ assert locals_dict['a'] == 3
 
 * test_pprint: relies on the precise ordering of frozenset(frozenset([0]), frozenset([1]))
 
-* test_profile
-
 * test_pyclbr
 
 * test_pydoc
-
-* test_pyexpat: this is a bug in the libexpat1 on the buildbot machine. See [[http://svn.python.org/view?view=rev&revision=74429|CPython r74429]]. The Debian package should be updated!
 
 * test_readline
 
@@ -119,8 +111,6 @@ assert locals_dict['a'] == 3
 * test_trace: Calls test_pprint, which has failures itself.
 
 * test_types
-
-* test_undocumented_details
 
 * test_xpickle
 
