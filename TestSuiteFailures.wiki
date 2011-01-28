@@ -140,4 +140,4 @@ assert locals_dict['a'] == 3
 
 * test_traceback
 
-* test_unicode
+* test_unicode: probably easy tasks: allow None indexes in find(); support for {{{u'{0!s:}'.format}}}; utf-7 and utf-8 corner cases.
