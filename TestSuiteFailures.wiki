@@ -1,3 +1,7 @@
+== Tests skipped for bad reasons ==
+
+* {{{os.wait3}}} and {{{os.wait4}}} should be implemented
+
 == Current failures in the Python 2.7 test suite ==
 
 The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
