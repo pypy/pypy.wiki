@@ -30,8 +30,6 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_distutils
 
-* test_doctest
-
 * test_extcall: CPython exception messages contain the name of the called function; This is not always easy with PyPy, because some of the arguments processing is made when the function is not yet available.
 
 * test_fcntl
@@ -40,21 +38,11 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_format
 
-* test_ftplib
-
-* test_hashlib
-
 * test_import
 
-* test_io: This file seems to almost pass - but it's wrong! {{{_io.open()}}} should be rewritten and NOT call {{{_pyio.open()}}}...
-
-* test_isinstance
-
-* test_json
+* test_io: _io.TextIOWrapper.tell() is wrong.
 
 * test_lib2to3: probably a sys.stdout.flush() missing somewhere in app_main.py
-
-* test_linecache: The test suite is split in two directories, and some functions looks for files in {{{modified-2.7.0}}}.
 
 * test_list: Fails only with the Ojit-no-jit buildbot, no clue why.
 
@@ -63,22 +51,6 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 * test_memoryio
 
 * test_peepholer
-
-* test_pickle: Failure is related to incorrect handling of __builtins__ (aka "restricted mode"):
-{{{
-#!python
-builtins = {'x': 3}
-globals_dict = {'__builtins__': builtins}
-locals_dict = {}
-
-assert eval('x', globals_dict, locals_dict) == 3
-assert locals_dict == {}
-
-exec "a = x" in globals_dict, locals_dict
-assert locals_dict['a'] == 3
-}}}
-
-* test_pickletools
 
 * test_pkg
 
@@ -89,8 +61,6 @@ assert locals_dict['a'] == 3
 * test_pydoc
 
 * test_readline
-
-* test_rlcompleter
 
 * test_runpy
 
@@ -125,8 +95,6 @@ assert locals_dict['a'] == 3
 * test_import
 
 * test_io
-
-* test_itertools
 
 * test_mmap
 
