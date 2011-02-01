@@ -90,8 +90,6 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_zipimport_support
 
-* test_descr
-
 * test_file
 
 * test_file2k
@@ -109,7 +107,5 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 * test_threading
 
 * test_threading_local
-
-* test_traceback
 
 * test_unicode: probably easy tasks: allow None indexes in find(); support for {{{u'{0!s:}'.format}}}; utf-7 and utf-8 corner cases.
