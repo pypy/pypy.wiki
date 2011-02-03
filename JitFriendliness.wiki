@@ -1,0 +1,28 @@
+The just in time compiler in PyPy is a complicated piece of software. It can run some programs very fast, while others it can't yet or it'll never be able to. This is a non-exhaustive list of good and bad practices when writing code targeting PyPy, so it'll run fast.
+
+Attribute access
+================
+
+Attribute access is fast if arguments are constant. For example:
+
+{{{
+#!python
+
+x.a = 3
+}}}
+
+or even
+
+{{{
+#!python
+
+setattr(x, 'a', 3)
+}}}
+
+will be much faster than a dynamic version:
+
+{{{
+#!python
+
+setattr(x, 'a' + some_variable, 3)
+}}}
