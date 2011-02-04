@@ -86,13 +86,11 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_zipimport_support
 
-* test_file
+* test_file: sys.stdin.seek(-1) should fail
 
 * test_file2k
 
 * test_import
-
-* test_io
 
 * test_mmap
 
