@@ -38,7 +38,7 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_fcntl
 
-* test_float
+* test_float: round(1.6e308, -308) should raise
 
 * test_format
 
@@ -70,11 +70,9 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_site
 
-* test_ssl
+* test_str: {{{'{0!s:}'.format('Hello')}}}
 
-* test_str
-
-* test_string
+* test_string: missing {{{str._formatter_parser}}}
 
 * test_sys_settrace
 
