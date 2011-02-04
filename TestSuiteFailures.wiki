@@ -70,7 +70,7 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_site
 
-* test_str: {{{'{0!s:}'.format('Hello')}}}
+* test_str: FIXED? {{{'{0!s:}'.format('Hello')}}}
 
 * test_string: missing {{{str._formatter_parser}}}
 
