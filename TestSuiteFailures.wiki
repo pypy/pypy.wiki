@@ -24,8 +24,6 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_complex: implement {{{format__Complex_ANY}}} in {{{pypy/objspace/std/complexobject.py}}}; the test is already there: {{{test_format()}}} {{{in test_complex.py}}}.
 
-* test_cpickle: FIXED? the C module cPickle has a very specific "fast" mode, which does not have a memo, but still detects recursion. IMO, this test should be skipped until PyPy implements a real cPickle module.
-
 * test_cprofile
 
 * test_ctypes
