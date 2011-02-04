@@ -8,11 +8,11 @@ Simple is better than complex. JIT is not very smart, you have to let it find ou
 
 Attribute access for new style classes is ver fast if arguments are constant. For example:
 
-{{{x.a = 3}}}
+{{{x.a = y}}}
 or even
-{{{setattr(x, 'a', 3)}}}
+{{{setattr(x, 'a', y)}}}
 will be much faster than a dynamic version:
-{{{setattr(x, 'a' + some_variable, 3)}}}
+{{{setattr(x, 'a' + some_variable, y)}}}
 
 === New and old style classes ===
 
