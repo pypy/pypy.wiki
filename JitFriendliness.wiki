@@ -6,7 +6,7 @@ Simple is better than complex. JIT is not very smart, you have to let it find ou
 
 === Attribute access ===
 
-Attribute access for new style classes is ver fast if attribute names are constant. For example:
+Attribute access for new style classes is very fast if attribute names are constant. For example:
 
 {{{x.a = y}}}
 or even
