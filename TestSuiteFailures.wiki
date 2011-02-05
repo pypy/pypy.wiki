@@ -68,7 +68,7 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_site
 
-* test_str: FIXED? {{{'{0!s:}'.format('Hello')}}}
+* test_str: FIXED in 903e2eabfd76 {{{'{0!s:}'.format('Hello')}}}
 
 * test_string: missing {{{str._formatter_parser}}}
 
@@ -100,4 +100,4 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_threading_local
 
-* test_unicode: probably easy tasks: allow None indexes in find(); support for {{{u'{0!s:}'.format}}}; utf-7 and utf-8 corner cases.
+* test_unicode: probably easy tasks: allow None indexes in find(); support for {{{u'{0!s:}'.format}}} - FIXED in 903e2eabfd76; utf-7 and utf-8 corner cases.
