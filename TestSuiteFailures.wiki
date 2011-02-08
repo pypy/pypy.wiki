@@ -32,9 +32,7 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_distutils
 
-* test_extcall: CPython exception messages contain the name of the called function; This is not always easy with PyPy, because some of the arguments processing is made when the function is not yet available.
-
-* test_fcntl
+* test_extcall: {{{f(**{u'stören': 4})}}} should turn the UnicodeError into a TypeError.
 
 * test_float: round(1.6e308, -308) should raise
 
@@ -68,8 +66,6 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_site
 
-* test_str: FIXED in 903e2eabfd76 {{{'{0!s:}'.format('Hello')}}}
-
 * test_string: missing {{{str._formatter_parser}}}
 
 * test_sys_settrace
@@ -100,4 +96,4 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_threading_local
 
-* test_unicode: probably easy tasks: allow None indexes in find(); support for {{{u'{0!s:}'.format}}} - FIXED in 903e2eabfd76; utf-7 and utf-8 corner cases.
+* test_unicode: probably easy tasks; utf-7 and utf-8 corner cases.
