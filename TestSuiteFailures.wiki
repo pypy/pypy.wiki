@@ -44,7 +44,7 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_lib2to3: probably a sys.stdout.flush() missing somewhere in app_main.py
 
-* test_list: Fails only with the Ojit-no-jit buildbot, no clue why.
+* test_list: Fails only with the Ojit-no-jit buildbot, no clue why. Appears to be because {{{list(xrange(sys.maxint // 2))}}} doesn't raise a MemoryError, which is in turn because we don't use {{{__length_hint__}}} to know what size to intialize the list to at the start.
 
 * test_long_future: the CPython function [[http://code.python.org/hg/branches/release2.7-maint/file/0974d5886d43/Objects/longobject.c#l3074|{{{long_true_divide()}}}]] should be implemented in pypy/rlib/rbigint.py
 
