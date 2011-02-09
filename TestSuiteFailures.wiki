@@ -56,8 +56,6 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_long_future: the CPython function [[http://code.python.org/hg/branches/release2.7-maint/file/0974d5886d43/Objects/longobject.c#l3074|{{{long_true_divide()}}}]] should be implemented in pypy/rlib/rbigint.py
 
-* test_memoryio
-
 * test_peepholer
 
 * test_pkg
