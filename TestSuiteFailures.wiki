@@ -2,9 +2,6 @@
 
 These test files are skipped, WHY?
 
-* test_sqlite
-* test_locale
-* test_xml_etree
 * test_ioctl
 * test_wait3, test_wait4: {{{os.wait3}}} and {{{os.wait4}}} should be implemented
 * test_strtod
@@ -73,6 +70,8 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 * test_signal
 
 * test_site
+
+* test_sqlite
 
 * test_string: missing {{{str._formatter_parser}}}
 
