@@ -23,7 +23,7 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_complex: implement {{{format__Complex_ANY}}} in {{{pypy/objspace/std/complexobject.py}}}; the test is already there: {{{test_format()}}} {{{in test_complex.py}}}.
 
-* test_cprofile
+* test_cprofile: We need to get the type defining a builtin method, similar to CPython's PyDescrObject::d_type.
 
 * test_ctypes
 
