@@ -17,25 +17,17 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
 * test_ast: CPython ast classes are much more flexible and independent from the compiler. There should be two sets of objects, one set exposed to Python code, the other set used by the compiler.
 
-* test_cmd_line: probably an issue of flush() between sys.stdout and sys.stderr when they point to the same buffered fd.
-
 * test_cmd_line_script: Several failures seems caused by a module's {{{__file__}}} ending with .pyc.  Then this .pyc is read as a Python source code...
 
 * test_complex: implement {{{format__Complex_ANY}}} in {{{pypy/objspace/std/complexobject.py}}}; the test is already there: {{{test_format()}}} {{{in test_complex.py}}}.
-
-* test_cprofile: We need to get the type defining a builtin method, similar to CPython's PyDescrObject::d_type.
 
 * test_ctypes
 
 * test_distutils
 
+* test_float: rounding issues. CPython now calls Py_dg_dtoa to get a rounded value.
+
 * test_lib2to3: When a generator function is used in a for loop and the loop is before the end, the generator is not closed, and the "finally" clause it not executed until the next garbage collection.  In our case, in lib2to3/pytree.py, WildcardPattern.match_seq() does not exhaust the generate_matches() generator, and stderr is not restored.
-
-* test_long_future: corner cases for long.true_divide
-
-* test_peepholer
-
-* test_pkg
 
 * test_pyclbr
 
@@ -44,8 +36,6 @@ The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 * test_readline
 
 * test_runpy
-
-* test_signal
 
 * test_site
 
