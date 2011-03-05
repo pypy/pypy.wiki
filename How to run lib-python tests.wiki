@@ -11,12 +11,6 @@ hg clone https://bitbucket.org/pypy/pypy
 {{{
 $ ./pypy/test_all.py lib-python/2.7.0/test/test_complex.py --pypy=/path/to/pypy-c
 }}}
-
-If you want to run all the lib-python tests do:
-{{{
-$ ./pypy/test_all.py lib-python/2.7.0/test --pypy=/path/to/pypy-c
-}}}
-
 4. pick something you think you can fix
 
 5. add an app level test that highlights the *specific* failure (that will be in somewhere like pypy/objspace/std/test/test_something.py )
