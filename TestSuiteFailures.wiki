@@ -13,56 +13,19 @@ These test files are skipped, WHY?
 
 The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
-* test_abc: Fails in a JIT build, even with {{{--jit threshold=-1}}}
-
 * test_ast: CPython ast classes are much more flexible and independent from the compiler. There should be two sets of objects, one set exposed to Python code, the other set used by the compiler.
-
-* test_cmd_line_script: Several failures seems caused by a module's {{{__file__}}} ending with .pyc.  Then this .pyc is read as a Python source code...
-
-* test_complex: implement {{{format__Complex_ANY}}} in {{{pypy/objspace/std/complexobject.py}}}; the test is already there: {{{test_format()}}} {{{in test_complex.py}}}.
 
 * test_ctypes
 
 * test_distutils
 
-* test_float: rounding issues. CPython now calls Py_dg_dtoa to get a rounded value.
-
-* test_lib2to3: When a generator function is used in a for loop and the loop is before the end, the generator is not closed, and the "finally" clause it not executed until the next garbage collection.  In our case, in lib2to3/pytree.py, WildcardPattern.match_seq() does not exhaust the generate_matches() generator, and stderr is not restored.
-
-* test_pyclbr
-
-* test_pydoc
-
-* test_readline
-
-* test_runpy
-
-* test_site
+* test_runpy: [[http://svn.python.org/view?view=revision&revision=59288]] was not fully ported
 
 * test_sqlite
 
-* test_sysconfig
-
-* test_types
-
-* test_zipimport_support
-
-* test_file: sys.stdin.seek(-1) should fail
-
-* test_file2k
-
 * test_import
-
-* test_mmap
-
-* test_socket
 
 * test_sys
 
-* test_threading
-
 * test_threading_local
 
-* test_unicode: probably easy tasks; utf-7 and utf-8 corner cases.
-
-* test_weakset
