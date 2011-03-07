@@ -7,3 +7,5 @@
 * [[TestSuiteFailures|Comments on the failures in PyPy test suite]]
 
 * [[https://bitbucket.org/pypy/compatibility/wiki/Home | PyPy Compatibility Wiki]]
+
+* [[how to run the jitviewer using a nightly build|how to run the jitviewer using a nightly build]]
