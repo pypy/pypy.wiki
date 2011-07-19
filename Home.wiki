@@ -10,4 +10,4 @@
 
 * [[how to run the jitviewer using a nightly build|how to run the jitviewer using a nightly build]]
 
-* [[CrypticErrorMessages|Cryptic Error Messages]]
+* [[CrypticErrorMessages|Cryptic RPython Error Messages]]
