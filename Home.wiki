@@ -9,3 +9,5 @@
 * [[https://bitbucket.org/pypy/compatibility/wiki/Home | PyPy Compatibility Wiki]]
 
 * [[how to run the jitviewer using a nightly build|how to run the jitviewer using a nightly build]]
+
+* [[CrypticErrorMessages|Cryptic Error Messages]]
