@@ -38,6 +38,6 @@ As of now (Feb 2011) generators are usually slower than corresponding code not u
 
 As of now (Feb 2011) using {{{cStringIO}}} is faster than {{{''.join(list)}}}. This should be fixed at some point.
 
-=== Profiling and tracing ===
+=== Tracing ===
 
-{{{sys.setprofile}}} and {{{sys.settrace}}} disable JIT. At least for profiling we should do something better, work in progress.
+{{{sys.settrace}}} disables the JIT.
