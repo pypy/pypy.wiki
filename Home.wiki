@@ -1,4 +1,4 @@
-=  Welcome to PyPy Development Wiki =
+=  1Welcome to PyPy Development Wiki =
 
 * [[JitFriendliness|How to write code that will be fast?]]
 
