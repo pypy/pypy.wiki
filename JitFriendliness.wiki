@@ -38,6 +38,8 @@ As of now (Feb 2011) generators are usually slower than corresponding code not u
 
 As of now (Feb 2011) using {{{cStringIO}}} is faster than {{{''.join(list)}}}. This should be fixed at some point.
 
+As of Nov 2012, the above no longer seems to be true (tested with PyPy 2.0 beta 1).
+
 === Tracing ===
 
 {{{sys.settrace}}} disables the JIT.
