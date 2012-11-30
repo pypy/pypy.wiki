@@ -38,7 +38,7 @@ As of now (Feb 2011) generators are usually slower than corresponding code not u
 
 As of now (Feb 2011) using {{{cStringIO}}} is faster than {{{''.join(list)}}}. This should be fixed at some point.
 
-As of Nov 2012, the above no longer seems to be true (tested with PyPy 2.0 beta 1).
+As of Nov 2012, the above no longer seems to be true, at least joining a list that is already created (tested with PyPy 2.0 beta 1).  However, if you are creating a list on-the-fly (for-loop that appends to a list, then join everything at the end), then cStringIO is still faster in PyPy.
 
 === Tracing ===
 
