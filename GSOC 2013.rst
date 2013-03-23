@@ -1,0 +1,28 @@
+Mentors
+=======
+
+If you're interested in being a mentor, add your name here.
+
+* Alex Gaynor (alex.gaynor@gmail.com)
+
+Ideas
+=====
+
+ARM v6 Support
+~~~~~~~~~~~~~~
+
+**Complexity:** Medium
+
+**Description:**
+
+Currently there is an ARM backend for the JIT, however it only supports ARM v7 and up. This project would be add v6 support, so that devices like the Raspberry Pi can use the JIT.
+
+
+New JitViewer infrastructure
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Complexity:** Medium
+
+**Description:**
+
+The JITviewer is a visualization tool to understand how Python code is optimized by the JIT, however the code base isn't very good and there are many limitations. This project would be to improve the source code and add new features. Note that this does not require compilers knowledge.
