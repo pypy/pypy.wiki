@@ -7,6 +7,8 @@ If you're interested in being a mentor, add your name here.
 
 * Alex Gaynor (alex.gaynor@gmail.com)
 
+* David Edelsohn (dje.gcc@gmail.com)
+
 Ideas
 =====
 
@@ -17,7 +19,7 @@ ARM v6 Support
 
 **Description:**
 
-Currently there is an ARM backend for the JIT, however it only supports ARM v7 and up. This project would be add v6 support, so that devices like the Raspberry Pi can use the JIT.
+Currently there is an ARM backend for the JIT, however it only supports ARM v7 and up. This project would add v6 support, so that devices like the Raspberry Pi can use the JIT.
 
 
 New JitViewer infrastructure
@@ -28,3 +30,13 @@ New JitViewer infrastructure
 **Description:**
 
 The JITviewer is a visualization tool to understand how Python code is optimized by the JIT, however the code base isn't very good and there are many limitations. This project would be to improve the source code and add new features. Note that this does not require compilers knowledge.
+
+
+PPC64 Support
+~~~~~~~~~~~~~~
+
+**Complexity:** Medium
+
+**Description:**
+
+There currently is a mostly-complete and functioning PPC64 backend for the JIT, prior to some recent reorganizations.  One, simpler phase of the project would convert the PPC64 backend to the current JIT infrastructure with the previous level of functionality.  Another phase of the project would investigate and resolve the remaining GC issues in the port to achieve full functionality.
