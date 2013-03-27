@@ -9,6 +9,11 @@ If you're interested in being a mentor, add your name here.
 
 * David Edelsohn (dje.gcc@gmail.com)
 
+Students
+========
+
+The best way to have a successful GSOC is to get involved early! If you're interested in one of these ideas, have your own idea, or just want to chat you can write to our `mailing list <http://mail.python.org/mailman/listinfo/pypy-dev>`_ or join us in #pypy on freenode IRC.
+
 Ideas
 =====
 
