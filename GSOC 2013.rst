@@ -58,3 +58,8 @@ Generate wxPython Bindings for ``cffi``
 **Description:**
 
 The upcoming version of wxPython: `Phoenix <http://wiki.wxpython.org/ProjectPhoenix/ProjectGoals>`_, uses a new code generator that parses Doxygen files to produce extension modules.  The goal of the project is to customize the generator to emit `cffi <http://cffi.readthedocs.org/>`_ code instead, adapt the helper functions, and finally make wxPython work with PyPy.
+
+Note
+====
+
+There are of course more things that we're working on (STM, NumPy, Py3k, etc.).  Some of them might also contain good GSoC projects but some others not really.  For example, I (Armin Rigo) would not take a student applying for an STM-related project unless it was someone that was already sufficiently involved in STM previously --- the issue being that, yes, there is an open-ended amount of work to do, but I'm not sure which one.  "Trying out various stuff on PyPy using STM" is not really a convincing GSoC proposal.
