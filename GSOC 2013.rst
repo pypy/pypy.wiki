@@ -57,4 +57,4 @@ Generate wxPython Bindings for ``cffi``
 
 **Description:**
 
-The upcoming version of wxPython: `Phoenix <http://wiki.wxpython.org/ProjectPhoenix/ProjectGoals>`_, uses a new code generator that parses Doxygen files to produce extension modules.  The goal of the project is to customize the generator to emit `cffi <http://cffi.readthedocs.org/>`_ code instead, adapt the helper functions, and finally make wxPython work on PyPy.
+The upcoming version of wxPython: `Phoenix <http://wiki.wxpython.org/ProjectPhoenix/ProjectGoals>`_, uses a new code generator that parses Doxygen files to produce extension modules.  The goal of the project is to customize the generator to emit `cffi <http://cffi.readthedocs.org/>`_ code instead, adapt the helper functions, and finally make wxPython work with PyPy.
