@@ -37,7 +37,7 @@ New JitViewer infrastructure
 
 **Description:**
 
-The JITviewer is a visualization tool to understand how Python code is optimized by the JIT, however the code base isn't very good and there are many limitations. This project would be to improve the source code and add new features. Note that this does not require compilers knowledge.
+The JITviewer is a visualization tool to understand how Python code is optimized by the JIT, however the code base isn't very good and there are many limitations. This project would be to improve the source code and add new features. Note that this does not require knowledge about compilers or any experience with PyPy itself.
 
 
 PPC64 Support
