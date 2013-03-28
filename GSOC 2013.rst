@@ -9,6 +9,9 @@ If you're interested in being a mentor, add your name here.
 
 * David Edelsohn (dje.gcc@gmail.com)
 
+* Amaury Forgeot d'Arc (amauryfa@gmail.com)
+
+
 Students
 ========
 
@@ -45,3 +48,13 @@ PPC64 Support
 **Description:**
 
 There currently is a mostly-complete and functioning PPC64 backend for the JIT, prior to some recent reorganizations.  One, simpler phase of the project would convert the PPC64 backend to the current JIT infrastructure with the previous level of functionality.  Another phase of the project would investigate and resolve the remaining GC issues in the port to achieve full functionality.
+
+
+Generate wxPython Bindings for ``cffi``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Complexity:** Medium
+
+**Description:**
+
+The upcoming version of wxPython: `Phoenix <http://wiki.wxpython.org/ProjectPhoenix/ProjectGoals>`_, uses a new code generator that parses Doxygen files to produce extension modules.  The goal of the project is to customize the generator to emit `cffi <http://cffi.readthedocs.org/>`_ code instead, adapt the helper functions, and finally make wxPython work on PyPy.
