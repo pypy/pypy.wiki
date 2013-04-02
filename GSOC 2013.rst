@@ -59,6 +59,15 @@ Generate wxPython Bindings for ``cffi``
 
 The upcoming version of wxPython: `Phoenix <http://wiki.wxpython.org/ProjectPhoenix/ProjectGoals>`_, uses a new code generator that parses Doxygen files to produce extension modules.  The goal of the project is to customize the generator to emit `cffi <http://cffi.readthedocs.org/>`_ code instead, adapt the helper functions, and finally make wxPython work with PyPy.
 
+Develop a ``tkinter`` using ``cffi``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Complexity:** Low
+
+**Description:**
+
+Currently PyPy does not have a ``tkinter`` module. This project would be to develop this module, using the ``cffi`` library, so that programs like IDLE could run under PyPy.
+
 Other ideas
 ===========
 
