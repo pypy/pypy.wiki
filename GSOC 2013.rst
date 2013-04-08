@@ -29,7 +29,7 @@ ARM v6 Support
 
 **Description:**
 
-Currently there is an ARM backend for the JIT, however it only supports ARM v7 and up. This project would add v6 support, so that devices like the Raspberry Pi can use the JIT.
+Currently there is an ARM backend for the JIT, however it only supports ARM v7 and up. This project would add v6 support, so that devices like the Raspberry Pi can use the JIT.  *Update: ARM v6 seems actually close enough to ARM v7; porting has already been more or less done.  The project is changed to include a large part on the general ARM backend: finish to fix it for ARMv6 as well as for the new jitframe-in-heap branch, and then e.g. find and implement improvements to the code generation (there is a lot of sub-efficient code generated so far).*
 
 
 New JitViewer infrastructure
