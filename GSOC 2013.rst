@@ -68,7 +68,7 @@ Develop a ``tkinter`` using ``cffi``
 
 **Description:**
 
-Currently PyPy does not have a ``tkinter`` module. This project would be to develop this module, using the ``cffi`` library, so that programs like IDLE could run under PyPy.
+Currently PyPy does not have a ``tkinter`` module. This project would be to develop this module, using the ``cffi`` library, so that programs like IDLE could run under PyPy.  *Update: tkinter seems simple enough.  A student needs at least one or two other similar projects to keep him busy the whole summer.*
 
 Other ideas
 ===========
