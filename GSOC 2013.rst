@@ -11,6 +11,8 @@ If you're interested in being a mentor, add your name here.
 
 * Amaury Forgeot d'Arc (amauryfa@gmail.com)
 
+* (Armin Rigo) (arigo@tunes.org)
+
 
 Students
 ========
