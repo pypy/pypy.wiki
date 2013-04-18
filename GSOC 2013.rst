@@ -70,6 +70,16 @@ Develop a ``tkinter`` using ``cffi``
 
 Currently PyPy does not have a ``tkinter`` module. This project would be to develop this module, using the ``cffi`` library, so that programs like IDLE could run under PyPy.  *Update: tkinter seems simple enough.  A student needs at least one or two other similar projects to keep him busy the whole summer.*
 
+Flexible unicode representation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Complexity:** High
+
+
+**Description:**
+
+Currently unicode strings on PyPy are always a sequence of 4-byte characters. In many cases however, all the characters in a string have a 1- or 2-byte representation that could be used. This project is to implement something similar to PEP 393 (http://www.python.org/dev/peps/pep-0393/) for PyPy.
+
 Other ideas
 ===========
 
