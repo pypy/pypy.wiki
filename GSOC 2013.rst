@@ -11,7 +11,7 @@ If you're interested in being a mentor, add your name here.
 
 * Amaury Forgeot d'Arc (amauryfa@gmail.com)
 
-* (Armin Rigo) (arigo@tunes.org)
+* Armin Rigo (arigo@tunes.org)
 
 
 Students
@@ -22,8 +22,14 @@ The best way to have a successful GSOC is to get involved early! If you're inter
 Ideas
 =====
 
+The list of ideas here is definitely only informative. Feel free to suggest your own ideas, as long as they
+have anything to do with PyPy.
+
 ARM v6 Support
 ~~~~~~~~~~~~~~
+
+**Note:** This turned out to be easier than we thought and is already done. However, it's still a good
+example.
 
 **Complexity:** Medium
 
@@ -60,15 +66,6 @@ Generate wxPython Bindings for ``cffi``
 **Description:**
 
 The upcoming version of wxPython: `Phoenix <http://wiki.wxpython.org/ProjectPhoenix/ProjectGoals>`_, uses a new code generator that parses Doxygen files to produce extension modules.  The goal of the project is to customize the generator to emit `cffi <http://cffi.readthedocs.org/>`_ code instead, adapt the helper functions, and finally make wxPython work with PyPy.
-
-Develop a ``tkinter`` using ``cffi``
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-**Complexity:** Low
-
-**Description:**
-
-Currently PyPy does not have a ``tkinter`` module. This project would be to develop this module, using the ``cffi`` library, so that programs like IDLE could run under PyPy.  *Update: tkinter seems simple enough.  A student needs at least one or two other similar projects to keep him busy the whole summer.*
 
 Flexible unicode representation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
