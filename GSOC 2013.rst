@@ -25,6 +25,32 @@ Ideas
 The list of ideas here is definitely only informative. Feel free to suggest your own ideas, as long as they
 have anything to do with PyPy.
 
+Making PyPy buildbot infrastructure great
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Complexity:** Open ended
+
+There is tons of work that can be done on making PyPy's continuous integration kick ass. It's a very open
+ended proposal, but examples include: sharing builds among various buildbots, having a fixed revision for
+a set of runs, more life feedback from runs, improving test parallelization.
+
+Transparent py.test distributed testing support
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Complexity:** medium
+
+py.test has running of tests on multiple cores, but this can be drastically improved upon to be more
+transparent. Right now it does not correctly support C-c or -x or fair distribution of tests.
+
+Pauseless garbage collector
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Complexity:** high
+
+Write an incremental garbage collector. This is very important for e.g. games. There are well known papers
+on it and PyPy's GC infrastructure is pluggable, so it's possible to have multiple different ones, selectable
+at compile time.
+
 ARM v6 Support
 ~~~~~~~~~~~~~~
 
