@@ -1,5 +1,7 @@
 =  Welcome to PyPy Development Wiki =
 
+//Please keep in mind that this is a Wiki edited by external PyPy users.  Some information may be out of date.//
+
 * [[JitFriendliness|How to write code that will be fast?]]
 
 * [[How%20to%20run%20lib-python%20tests|How to run lib-python tests]]
