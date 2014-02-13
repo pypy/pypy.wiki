@@ -13,3 +13,5 @@
 * [[how to run the jitviewer using a nightly build|how to run the jitviewer using a nightly build]]
 
 * [[CrypticErrorMessages|Cryptic RPython Error Messages]]
+
+* [[GSOC 2014|Ideas for Google Summer of Code 2014]]
