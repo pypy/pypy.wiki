@@ -1,0 +1,17 @@
+Mentors
+=======
+
+If you're interested in being a mentor, add your name here.
+
+* Ronan Lamy (ronan.lamy@gmail.com)
+
+Students
+========
+
+The best way to have a successful GSOC is to get involved early! If you're interested in one of these ideas, have your own idea, or just want to chat you can write to our `mailing list <http://mail.python.org/mailman/listinfo/pypy-dev>`_ or join us in #pypy on freenode IRC.
+
+Ideas
+=====
+
+The list of ideas here is definitely only informative. Feel free to suggest your own ideas, as long as they
+have anything to do with PyPy or RPython.
