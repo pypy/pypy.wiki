@@ -15,3 +15,5 @@ Ideas
 
 The list of ideas here is definitely only informative. Feel free to suggest your own ideas, as long as they
 have anything to do with PyPy or RPython.
+
+We will move here the most suitable ideas; in the meantime, please see our long-running `project-ideas <https://pypy.readthedocs.org/en/latest/project-ideas.html>`_ page (warning, might be slightly outdated).
