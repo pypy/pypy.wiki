@@ -6,6 +6,7 @@ If you're interested in being a mentor, add your name here.
 * Ronan Lamy (ronan.lamy@gmail.com)
 * (Armin Rigo (arigo@tunes.org))
 * Romain Guillebert (romain.py@gmail.com)
+* Maciej Fijalkowski (fijall@gmail.com)
 
 Students
 ========
