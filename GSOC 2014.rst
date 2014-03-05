@@ -57,6 +57,9 @@ is also available.
 
 .. _`list of topics`: https://bitbucket.org/pypy/extradoc/src/extradoc/planning/micronumpy.txt
 
+Difficulty : Easy for compatibility topics, hard for optimisations
+Potential mentor : Romain Guillebert
+
 Improving the jitviewer
 ------------------------
 
