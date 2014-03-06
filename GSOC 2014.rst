@@ -149,18 +149,6 @@ JIT-less pypy-stm version:
   we could probably have an iterator-like concept that allows each loop
   iteration to run in parallel.
 
-
-Introduce new benchmarks
-------------------------
-
-We're usually happy to introduce new benchmarks. Please consult us
-before, but in general something that's real-world python code
-and is not already represented is welcome. We need at least a standalone
-script that can run without parameters. Example ideas (benchmarks need
-to be got from them!):
-
-* `hg`
-
 Embedding PyPy and improving CFFI
 ----------------------------------------
 
