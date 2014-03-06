@@ -47,6 +47,9 @@ The idea is to have a special implementation of list objects which is used
 when doing ``myslice = mylist[a:b]``: the new list is not constructed
 immediately, but only when (and if) ``myslice`` or ``mylist`` are mutated.
 
+Difficulty : Medium
+
+Potential mentor : Romain Guillebert
 
 Numpy improvements
 ------------------
@@ -188,4 +191,4 @@ extensions.
 
 Difficulty: Hard
 
-Potential Mentor : Romain Guillebert
+Potential mentor : Romain Guillebert
