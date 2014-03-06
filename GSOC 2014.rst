@@ -47,9 +47,9 @@ The idea is to have a special implementation of list objects which is used
 when doing ``myslice = mylist[a:b]``: the new list is not constructed
 immediately, but only when (and if) ``myslice`` or ``mylist`` are mutated.
 
-Difficulty : Medium
+**Difficulty** : Medium
 
-Potential mentor : Romain Guillebert
+**Potential mentor** : Romain Guillebert
 
 Numpy improvements
 ------------------
@@ -60,9 +60,9 @@ is also available.
 
 .. _`list of topics`: https://bitbucket.org/pypy/extradoc/src/extradoc/planning/micronumpy.txt
 
-Difficulty : Easy for compatibility topics, hard for optimisations
+**Difficulty** : Easy for compatibility topics, hard for optimisations
 
-Potential mentor : Romain Guillebert
+**Potential mentor** : Romain Guillebert
 
 Improving the jitviewer
 ------------------------
@@ -189,6 +189,6 @@ extensions.
 .. _`mailing list`: http://mail.python.org/mailman/listinfo/pypy-dev
 .. _`jitviewer`: http://bitbucket.org/pypy/jitviewer
 
-Difficulty: Hard
+**Difficulty**: Hard
 
-Potential mentor : Romain Guillebert
+**Potential mentor** : Romain Guillebert
