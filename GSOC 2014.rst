@@ -59,10 +59,8 @@ Numpy improvements
 ------------------
 
 The numpy is rapidly progressing in pypy, so feel free to come to IRC and
-ask for proposed topic. A not necesarilly up-to-date `list of topics`_
-is also available.
-
-.. _`list of topics`: https://bitbucket.org/pypy/extradoc/src/extradoc/planning/micronumpy.txt
+ask for proposed topic. An example of topic is implementing fft and/or 
+linalg compatibility by implementing fft_lite and lapack_lite with cffi.
 
 **Difficulty** : Easy for compatibility topics, hard for optimisations
 
