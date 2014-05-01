@@ -13,19 +13,4 @@ These test files are skipped, WHY?
 
 The buildbot is [[http://buildbot.pypy.org/summary?branch=%3Ctrunk%3E|here]]
 
-* test_ast: CPython ast classes are much more flexible and independent from the compiler. There should be two sets of objects, one set exposed to Python code, the other set used by the compiler.
-
-* test_ctypes
-
-* test_distutils
-
-* test_runpy: [[http://svn.python.org/view?view=revision&revision=59288]] was not fully ported
-
-* test_sqlite
-
-* test_import
-
-* test_sys
-
-* test_threading_local
-
+We are fully compatible with the stdlib suite.
