@@ -21,6 +21,22 @@ Out of time, will have to continue another day
 July 25, 2016
 -------------
 
-Ran the tests in windows. Now I get much worse results, about 200 more tests are failing. Comparing with the linux run it turns out windows fails doing `np.ndarray(np.int64())`. Tracked it down to `numpy/core/src/multiarray/conversion_utils.c`, function `PyArray_IntpConverter`, where it calls `PyNumber_Check`. Added some tests to make sure this is not a simple cpyext failure (pypy commit `419c923b6e54`). Trying to build numpy with --debug, remember that means we need a debug pypy build. Start a translation...
+Ran the tests in windows. Now I get much worse results, about 200 more tests are failing. Comparing with the linux run it turns out windows fails doing `np.ndarray(np.int64())`. Tracked it down to `numpy/core/src/multiarray/conversion_utils.c`, function `PyArray_IntpConverter`, where it calls `PyNumber_Check`. Added some tests to make sure this is not a simple cpyext failure (pypy commit `419c923b6e54`). Trying to build numpy with --debug, remember that means we need a debug pypy build. Start a translation... 
 
+In the mean time try to track down where nb_int might be failing.
 
+July 28, 2016
+-------------
+
+It turns out building a debug version for win32 is more difficult than simply `make clean & make lldebug0`. Since windows uses a different runtime for true debug builds, all the support libraries must be recompiled to enable the `_DEBUG` flag. However, it is enough to simply edit the Makefile and change the `Ox` flag to `Od`, this is the same as `O0` on Linux. But now how to build a debuggable version of NumPy? Well, don't. Rather, build a non-optimized version of Numpy with debug information; which means compiling with `/Od /Zi` and linking with `/DEBUG`. Since it seems distutils does not respect the `CFLAGS` environment variable, I needed to modify the `lib-python\2.7\distutils\msvc9compiler.py` and force `self.compile_options` from `/Ox` to '/Od, /Zi' (to be sure it worked, I replaced the options on both win32 and win64), and add `/DEBUG` to `self.ldflags_shared' Once I copied the new *.dll, *.exe, *.pdb to the bin directory of my test virtualenv, and installed numpy into it, I could successfully "attach to process" in the Visual Studio debugger to a pypy running this script `pypy.exe -c "import numpy; import pdb;pdb.set_trace(); numpy.ndaray(numpy.int64(1))"` when the interpreter was waiting at the breakpoint.
+
+Yeah!! after a week I have figured out how to use a MSVC debugger with PyPy and a C-extension module.
+
+Oh, wait, that was just the tooling. Now what is happening? Here is what I discovered so far:
+
+- Numpy int64 is actually PyArrLongLongType_Type. 
+- The tp_as_number functions are set up properly and setting a breakpoint on longlong_float, longlong_int, longlong_long works. 
+- When `PyNumber_Check` is called by `PyArray_IntpConverter` (in `numpy conversion_utils.c`), I can hit the breakpoint inside longlong_float, (called by `space.float_w(w_obj)` in `PyNumber_Check`, and it seems to return cleanly. 
+- However it seems an exception is thrown *around calling longlong_float* so the exception handler in `PyNumberCheck` kicks in and the call fails. I know this because I added some code to the exception handler to try to print the exception (`except OperationError as e: print space.str_w(e.get_w_value(space))`) and I get `An exception was set, but function returned a value` which I assume relates to the call to `space.float_w(w_obj)` which calls `longlong_float`
+
+So need to think about this a bit. How can the longlong_float call succeed but an exception is raised? Why is windows different from linux? GC issues?
