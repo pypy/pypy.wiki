@@ -40,3 +40,19 @@ Oh, wait, that was just the tooling. Now what is happening? Here is what I disco
 - However it seems an exception is thrown *around calling longlong_float* so the exception handler in `PyNumberCheck` kicks in and the call fails. I know this because I added some code to the exception handler to try to print the exception (`except OperationError as e: print space.str_w(e.get_w_value(space))`) and I get `An exception was set, but function returned a value` which I assume relates to the call to `space.float_w(w_obj)` which calls `longlong_float`
 
 So need to think about this a bit. How can the longlong_float call succeed but an exception is raised? Why is windows different from linux? GC issues?
+
+July 29, 2016
+-------------
+numpy git version: 93240e0d8ea23644a5b7874037e658c54966ff54
+
+pypy version 9841a4cd0c36
+
+platform win32
+
+test suit does not run to completion, fails in test_array_format
+
+Armin tracked the previous failure down to `PyNumber_Check` calling out to a C-API function, which is sensitive to whether a previous C-API call set the error state. We verified this by looking again at `PyArray_IntpConverter`, which calls `PySequence_Size`. Since np.int64 sets the error state (it has no `__len__` descriptor), the subsequent call to `longlong_float` in `PyNumber_Check` notices that the error state is set, and fails. We settled on a solution that avoids calling out to a C-API function in `PyNumber_Check`, but need to remember this failure chain for future reference since we didn't actually solve the problem.
+
+Next problem - the call in test_array_format to `np.array2string(x, formatter={'int':lambda x: oct(x)})` segfaults (still on win32).
+
+Note to self - we should try removing all the XXX-marked argument wrapping from the cpython_api decorator, it should shave some time off cpyext calls.
