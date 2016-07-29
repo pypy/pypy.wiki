@@ -55,6 +55,6 @@ test suit does not run to completion, fails in test_array_format
 
 Armin tracked the previous failure down to `PyNumber_Check` calling out to a C-API function, which is sensitive to whether a previous C-API call set the error state. We verified this by looking again at `PyArray_IntpConverter`, which calls `PySequence_Size`. Since np.int64 sets the error state (it has no `__len__` descriptor), the subsequent call to `longlong_float` in `PyNumber_Check` notices that the error state is set, and fails. We settled on a solution that avoids calling out to a C-API function in `PyNumber_Check`, but need to remember this failure chain for future reference since we didn't actually solve the problem.
 
-Next problem - the call in test_array_format to `np.array2string(x, formatter={'int':lambda x: oct(x)})` segfaults (still on win32).
+Next problem - the call in test_array_format to `np.array2string(x, formatter={'int':lambda x: oct(x)})` segfaults (still on win32). This can be simplified to a crash in `oct(np.int32(2))`
 
 Note to self - we should try removing all the XXX-marked argument wrapping from the cpython_api decorator, it should shave some time off cpyext calls.
