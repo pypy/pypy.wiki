@@ -15,3 +15,5 @@
 * [[CrypticErrorMessages|Cryptic RPython Error Messages]]
 
 * [[GSOC 2014|Ideas for Google Summer of Code 2014]]
+
+* [[Adventures in cpyext compatibility|Adventures in cpyext compatibility]] a sort of blog about progress with numpy and cpyext
