@@ -74,4 +74,4 @@ Still fails to close cleanly, some kind of error during cleanup
 
 Comparing the test output to a linux run; there are tests that fail only on win32 with the message
 `SystemError: Function returned a NULL result without setting an exception`, for instance when calling
-`pypy -c "import numpy as np; a = np.empty(5, dtype='U'); print a[0]"`. Something about decoding invalid unicode on windows?
+`pypy -c "import numpy as np; a = np.empty(5, dtype='U'); print a[0]"`. It seems to be that linux is `Py_UNICODE_WIDE`, but win32 is not. So in numpy's `PyArray_Scalar`, the memory allocated by `PyObject_Malloc()` is reallocated using `PyObject_Realloc`, which is not tested at all.
