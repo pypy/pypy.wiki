@@ -59,7 +59,7 @@ Next problem - the call in test_array_format to `np.array2string(x, formatter={'
 
 Note to self - we should try removing all the XXX-marked argument wrapping from the cpython_api decorator, it should shave some time off cpyext calls.
 
-##July 29, 2016##
+##July 30, 2016##
 -----------------
 
 numpy git version: 93240e0d8ea23644a5b7874037e658c54966ff54
