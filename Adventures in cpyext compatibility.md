@@ -51,10 +51,27 @@ pypy version 9841a4cd0c36
 
 platform win32
 
-test suit does not run to completion, fails in test_array_format
+test suite does not run to completion, fails in test_array_format
 
 Armin tracked the previous failure down to `PyNumber_Check` calling out to a C-API function, which is sensitive to whether a previous C-API call set the error state. We verified this by looking again at `PyArray_IntpConverter`, which calls `PySequence_Size`. Since np.int64 sets the error state (it has no `__len__` descriptor), the subsequent call to `longlong_float` in `PyNumber_Check` notices that the error state is set, and fails. We settled on a solution that avoids calling out to a C-API function in `PyNumber_Check`, but need to remember this failure chain for future reference since we didn't actually solve the problem.
 
 Next problem - the call in test_array_format to `np.array2string(x, formatter={'int':lambda x: oct(x)})` segfaults (still on win32). This can be simplified to a crash in `oct(np.int32(2))`. Using the debug technique from yesterday, and recompiling everything with `/Od /Zi`, it seems `PyLong_Type.tp_as_number` has a `NULL` value for `nb_oct`. On linux this correctly raises, on windows it happily calls the `NULL` function and crashes.
 
 Note to self - we should try removing all the XXX-marked argument wrapping from the cpython_api decorator, it should shave some time off cpyext calls.
+
+##July 29, 2016##
+-----------------
+
+numpy git version: 93240e0d8ea23644a5b7874037e658c54966ff54
+
+pypy version 0cafa40b38a9
+
+platform win32
+
+Ran 5850 tests in 397.266s FAILED (KNOWNFAIL=7, SKIP=24, errors=206, failures=56)
+
+Still fails to close cleanly, some kind of error during cleanup
+
+Comparing the test output to a linux run; there are tests that fail only on win32 with the message
+`SystemError: Function returned a NULL result without setting an exception`, for instance when calling
+`pypy -c "import numpy as np; a = np.empty(5, dtype='U'); print a[0]"`. Something about decoding invalid unicode on windows?
