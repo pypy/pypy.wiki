@@ -75,3 +75,16 @@ Still fails to close cleanly, some kind of error during cleanup
 Comparing the test output to a linux run; there are tests that fail only on win32 with the message
 `SystemError: Function returned a NULL result without setting an exception`, for instance when calling
 `pypy -c "import numpy as np; a = np.empty(5, dtype='U'); print a[0]"`. It seems to be that linux is `Py_UNICODE_WIDE`, but win32 is not. So in numpy's `PyArray_Scalar`, the memory allocated by `PyObject_Malloc()` is reallocated using `PyObject_Realloc`, which is returning NULL. Time to fix the skipped test of `test_object_realloc` in `test_object.py`. 
+
+##Aug 2, 2016##
+-----------------
+
+numpy git version: 93240e0d8ea23644a5b7874037e658c54966ff54
+
+pypy version 12bb1db94194 (cpyext-realloc branch)
+
+platform win32
+
+Ran 5850 tests in 400.989s FAILED (KNOWNFAIL=7, SKIP=24, errors=114, failures=56)
+
+Results are comparable to linux. Time to move back to linux and continue improvements there, it is so much easier to debug with gdb. There is stil a naggly crash when pypy exits, perhaps connected to the failing -A cpyext tests on win32, but I'm still working on the 80-20 principle and looking for the bigger wins.
