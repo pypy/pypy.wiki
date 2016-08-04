@@ -20,8 +20,8 @@ So maybe it comes from c compiler optimizations?
 
 Out of time, will have to continue another day
 
-## July 25, 2016 ##
--------------------
+## July 25, 2016 (win32) ##
+---------------------------
 
 Ran the tests in windows. Now I get much worse results, about 200 more tests are failing. Comparing with the linux run it turns out windows fails doing `np.ndarray(np.int64())` but succeeds in calling `np.ndarray(np.int32())`. Tracked it down to `numpy/core/src/multiarray/conversion_utils.c`, function `PyArray_IntpConverter`, where it calls `PyNumber_Check`. Added some tests to make sure this is not a simple cpyext failure (pypy commit `419c923b6e54`). Trying to build numpy with --debug, remember that means we need a debug pypy build. Start a translation... 
 
