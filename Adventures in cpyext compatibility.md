@@ -88,3 +88,16 @@ platform win32
 Ran 5850 tests in 400.989s FAILED (KNOWNFAIL=7, SKIP=24, errors=114, failures=56)
 
 Results are comparable to linux. Time to move back to linux and continue improvements there, it is so much easier to debug with gdb. There is stil a naggly crash when pypy exits, perhaps connected to the failing -A cpyext tests on win32, but I'm still working on the 80-20 principle and looking for the bigger wins.
+
+##Aug 4, 2016 (now on linux)##
+------------------------------
+
+numpy git version: 55b766d
+
+pypy version d046815fc8d5
+
+platform Ubuntu x64, 16.04
+
+Ran 6246 tests in 280.476s FAILED (KNOWNFAIL=12, SKIP=25, errors=106, failures=63)
+
+Found that doing `fread()` or `fwrite()` to a FILE* obtained from `PyFile_AsFile()` will mess up the W_File.stream. Added a test, and found the problem. `PyFile_AsFile()` returns a buffered FILE* while PyPy uses a bare OS int fid which is unbuffered. Reading from the `FILE*` in C code messes up the PyPy object. It seems I can "fix" this by forcing the `FILE*` to be unbuffered via `setvbuf()` which is supported on all platforms, but at the cost of less efficient C-API use of the `FILE*`. There is a branch use-file-star-for-file to convert rpython to use `FILE*`, once that lands we can revert this change.
