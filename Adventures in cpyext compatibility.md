@@ -101,3 +101,18 @@ platform Ubuntu x64, 16.04
 Ran 6246 tests in 280.476s FAILED (KNOWNFAIL=12, SKIP=25, errors=106, failures=63)
 
 Found that doing `fread()` or `fwrite()` to a FILE* obtained from `PyFile_AsFile()` will mess up the W_File.stream. Added a test, and found the problem. `PyFile_AsFile()` returns a buffered FILE* while PyPy uses a bare OS int fid which is unbuffered. Reading from the `FILE*` in C code messes up the PyPy object. It seems I can "fix" this by forcing the `FILE*` to be unbuffered via `setvbuf()` which is supported on all platforms, but at the cost of less efficient C-API use of the `FILE*`. There is a branch use-file-star-for-file to convert rpython to use `FILE*`, once that lands we can revert this change.
+
+## Aug 5, 2016 ##
+-----------------
+
+NumPy version 1.12.0.dev0+55b766d
+
+Python version 2.7.10 (01f46383f3ce, Aug 04 2016, 18:37:45)[PyPy 5.3.2-alpha0 with GCC 5.4.0 20160609]
+
+platform Ubuntu x64, 16.04
+
+Found a problem with a test not closing file handles, turned to the [mailing list](https://mail.scipy.org/pipermail/numpy-discussion/2016-August/075877.html) for guidance. In the mean time I skipped the test for pypy.
+
+Ran 6246 tests in 284.958s FAILED (KNOWNFAIL=12, SKIP=26, errors=94, failures=55)
+
+The breakdown of the failures can be seen [here](https://gist.github.com/mattip/d6ee771534a17e4f23192d520e961886), 34 of the failures are due to missing `getrefcount()` and 9 due to missing `getsizeof()`. 22 of the bare `AssertionError: ` come from test_defchararray.py, which should be deprecated. I guess it's time to hack on numpy to make the missing `getrefcount` and `getsizeof` optional, since they do not fit the pypy object and garbage collection model.
