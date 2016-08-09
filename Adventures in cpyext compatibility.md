@@ -116,3 +116,18 @@ Found a problem with a test not closing file handles, turned to the [mailing lis
 Ran 6246 tests in 284.958s FAILED (KNOWNFAIL=12, SKIP=26, errors=94, failures=55)
 
 The breakdown of the failures can be seen [here](https://gist.github.com/mattip/d6ee771534a17e4f23192d520e961886), 34 of the failures are due to missing `getrefcount()` and 9 due to missing `getsizeof()`. 22 of the bare `AssertionError: ` come from test_defchararray.py, which should be deprecated. I guess it's time to hack on numpy to make the missing `getrefcount` and `getsizeof` optional, since they do not fit the pypy object and garbage collection model.
+
+## Aug 8, 2016 ##
+-----------------
+
+NumPy version 1.12.0.dev0+46f8090
+
+Python version 2.7.10 (01f46383f3ce, Aug 04 2016, 18:37:45)[PyPy 5.3.2-alpha0 with GCC 5.4.0 20160609]
+
+platform Ubuntu x64, 16.04
+
+After submitting a pull request to skip the `getsizeof()` and `getrefcount()` tests, (which turned out to be messy since the calls to `getrefcount` are sprinkled throughout the test suite), the current failures are
+
+Ran 6240 tests in 286.345s FAILED (KNOWNFAIL=12, SKIP=33, errors=54, failures=55)
+
+Not quite under the 100 mark but getting close. Next up: implementing using a slice of a PySequcence_Fast, which we never got around to doing. Should not be too involved.
