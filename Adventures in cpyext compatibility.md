@@ -131,3 +131,31 @@ After submitting a pull request to skip the `getsizeof()` and `getrefcount()` te
 Ran 6240 tests in 286.345s FAILED (KNOWNFAIL=12, SKIP=33, errors=54, failures=55)
 
 Not quite under the 100 mark but getting close. Next up: implementing using a slice of a PySequcence_Fast, which we never got around to doing. Should not be too involved.
+
+## Aug 9, 2016 ##
+-----------------
+
+NumPy version 1.12.0.dev0+46f8090
+
+Python version 2.7.10 (6a3c7c1c12ef+, Aug 09 2016, 18:58:12)[PyPy 5.3.2-alpha0 with GCC 5.4.0 20160609]
+
+platform Ubuntu x64, 16.04
+
+Ran 6240 tests in 293.167s FAILED (KNOWNFAIL=12, SKIP=33, errors=39, failures=55)
+
+These results are after implementing getslice for PySequenceFast. 
+
+There is a strange difference between CPython and PyPy in the configure.h produced at the beginning of setup.py. For some reason PyPy has more `HAVE_*` attributes enabled. The compiler flags are also quite different. What could be going on? 
+
+I noticed this while trying to track down bogus `strtold_l()` results on PyPy. `np.longdouble('1.234')` give a garbage answer. When looking at the output of `setup.py build`, I see that on PyPy there is:
+
+```
+#!shell
+
+numpy/core/src/multiarray/numpyos.c: In function ‘NumPyOS_ascii_strtold’:
+numpy/core/src/multiarray/numpyos.c:610:18: warning: implicit declaration of function ‘strtold_l’ [-Wimplicit-function-declaration]
+         result = strtold_l(s, endptr, clocale);
+```
+
+but it compiles cleanly on CPython. ???. Investigating ...
+```
