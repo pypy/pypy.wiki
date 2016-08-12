@@ -1,136 +1,46 @@
-In which I document some of my trials and tribulations with cpyext compatibility, as a warning to those who want to traverse these waters in a new project. My test case is numpy, so each post will start with the current result of running the numpy test suite (`pypy runtests.py` in the upstream numpy directory)
+In which I document some of my trials and tribulations with cpyext compatibility, as a warning to those who want to traverse these waters in a new project. My test case is numpy, so posted results relate to the current result of running the numpy test suite (`pypy runtests.py` in the upstream numpy directory)
 
 [TOC]
 
-## July 22, 2016 ##
--------------------
-numpy git version: 93240e0d8ea23644a5b7874037e658c54966ff54
+## Aug 12, 2016 ##
+------------------
 
-pypy hg version: e7904b16dcf8
+Spent most of the day trying to understand the numpy build system. It turns out the extra defines are a byproduct of numpy removing already-defined `HAVE_*` macros. In `check_math_capabilities` from `core/setup.py`, any macro from `OPTIONAL_STDFUNCS_MAYBE` already in `Python.h` is removed from `OPTIONAL_STDFUNCC` to prevent redefining. So the extra `HAVE_*` attributes were a red herring and a waste of a couple of hours.
 
-platform: ubuntu 64 bit
+But I did find why `strtold_l` is undefinded: it turns out CPython unconditionally defines `_GUN_SOURCE 1`. Adding this to our pyconfig.h cleaned up the warning, but something is still fishy, calling:
 
-... and CRASH, segfault. So lets run again, using CFLAGS='-g -O0' to build numpy, and running `gdb --args pypy runtests.py`
+```
+#!shell
 
-This time the tests run to conclusion.
+pypy -c "import numpy as np; print np.longdouble('1.234')"
+```
+still gives the wrong answer. If I compile
 
-Ran 5886 tests in 384.962s, FAILED (KNOWNFAIL=12, SKIP=27, errors=110, failures=61)
+```
+#!c
 
-So maybe it comes from c compiler optimizations?
 
-Out of time, will have to continue another day
+#define _GNU_SOURCE 1
+#include <stdlib.h>
+#include <xlocale.h>
+#include <locale.h>
+#include <stdio.h>
 
-## July 25, 2016 (win32) ##
----------------------------
+int main(int argc, char *argv[])
+{
+    locale_t clocale;
+    char ** endptr;
+    long double result;
+    endptr[0] = NULL;
+    clocale = newlocale(LC_ALL_MASK, "C", NULL);
+    result = strtold_l("1.234", endptr, clocale);
+    printf("%Lf\n", result);
+    freelocale(clocale);
+}
+```
+ 
+it prints 1.234 as expected. Even stopping at the call to `strtold_l` in `numpyos.c:610` yields a bad value, so it is definitely something fishy with strtold_l. What could be wrong?
 
-Ran the tests in windows. Now I get much worse results, about 200 more tests are failing. Comparing with the linux run it turns out windows fails doing `np.ndarray(np.int64())` but succeeds in calling `np.ndarray(np.int32())`. Tracked it down to `numpy/core/src/multiarray/conversion_utils.c`, function `PyArray_IntpConverter`, where it calls `PyNumber_Check`. Added some tests to make sure this is not a simple cpyext failure (pypy commit `419c923b6e54`). Trying to build numpy with --debug, remember that means we need a debug pypy build. Start a translation... 
-
-In the mean time try to track down where nb_int might be failing.
-
-##July 28, 2016##
------------------
-
-It turns out building a debug version for win32 is more difficult than simply `make clean & make lldebug0`. Since windows uses a different runtime for true debug builds, all the support libraries must be recompiled to enable the `_DEBUG` flag. However, it is enough to simply edit the Makefile and change the `Ox` flag to `Od`, this is the same as `O0` on Linux. But now how to build a debug version of NumPy? Well, don't. Rather, build a debuggable non-optimized version of Numpy jsut like PyPy with debug information; which means compiling with `/Od /Zi` and linking with `/DEBUG`. Since it seems distutils does not respect the `CFLAGS` environment variable, I needed to modify the `lib-python\2.7\distutils\msvc9compiler.py` and force `self.compile_options` from `/Ox` to `/Od, /Zi` (to be sure it worked, I replaced the options on both win32 and win64), and add `/DEBUG` to `self.ldflags_shared' Once I copied the new *.dll, *.exe, *.pdb to the bin directory of my test virtualenv, and installed numpy into it, I could successfully "attach to process" in the Visual Studio debugger to a pypy running this script `pypy.exe -c "import numpy; import pdb;pdb.set_trace(); numpy.ndaray(numpy.int64(1))"` when the interpreter was waiting at the breakpoint.
-
-Yeah!! after a week I have figured out how to use a MSVC debugger with PyPy and a C-extension module.
-
-Oh, wait, that was just the tooling. Now what is happening? Here is what I discovered so far:
-
-- Numpy int64 is actually PyArrLongLongType_Type. 
-- The tp_as_number functions are set up properly and setting a breakpoint on longlong_float, longlong_int, longlong_long works. 
-- When `PyNumber_Check` is called by `PyArray_IntpConverter` (in `numpy conversion_utils.c`), I can hit the breakpoint inside longlong_float, (called by `space.float_w(w_obj)` in `PyNumber_Check`, and it seems to return cleanly. 
-- However it seems an exception is thrown *around calling longlong_float* so the exception handler in `PyNumberCheck` kicks in and the call fails. I know this because I added some code to the exception handler to try to print the exception (`except OperationError as e: print space.str_w(e.get_w_value(space))`) and I get `An exception was set, but function returned a value` which I assume relates to the call to `space.float_w(w_obj)` which calls `longlong_float`
-
-So need to think about this a bit. How can the longlong_float call succeed but an exception is raised? Why is windows different from linux? GC issues?
-
-##July 29, 2016##
------------------
-numpy git version: 93240e0d8ea23644a5b7874037e658c54966ff54
-
-pypy version 9841a4cd0c36
-
-platform win32
-
-test suite does not run to completion, fails in test_array_format
-
-Armin tracked the previous failure down to `PyNumber_Check` calling out to a C-API function, which is sensitive to whether a previous C-API call set the error state. We verified this by looking again at `PyArray_IntpConverter`, which calls `PySequence_Size`. Since np.int64 sets the error state (it has no `__len__` descriptor), the subsequent call to `longlong_float` in `PyNumber_Check` notices that the error state is set, and fails. We settled on a solution that avoids calling out to a C-API function in `PyNumber_Check`, but need to remember this failure chain for future reference since we didn't actually solve the problem.
-
-Next problem - the call in test_array_format to `np.array2string(x, formatter={'int':lambda x: oct(x)})` segfaults (still on win32). This can be simplified to a crash in `oct(np.int32(2))`. Using the debug technique from yesterday, and recompiling everything with `/Od /Zi`, it seems `PyLong_Type.tp_as_number` has a `NULL` value for `nb_oct`. On linux this correctly raises, on windows it happily calls the `NULL` function and crashes.
-
-Note to self - we should try removing all the XXX-marked argument wrapping from the cpython_api decorator, it should shave some time off cpyext calls.
-
-##July 30, 2016##
------------------
-
-numpy git version: 93240e0d8ea23644a5b7874037e658c54966ff54
-
-pypy version 0cafa40b38a9
-
-platform win32
-
-Ran 5850 tests in 397.266s FAILED (KNOWNFAIL=7, SKIP=24, errors=206, failures=56)
-
-Still fails to close cleanly, some kind of error during cleanup
-
-Comparing the test output to a linux run; there are tests that fail only on win32 with the message
-`SystemError: Function returned a NULL result without setting an exception`, for instance when calling
-`pypy -c "import numpy as np; a = np.empty(5, dtype='U'); print a[0]"`. It seems to be that linux is `Py_UNICODE_WIDE`, but win32 is not. So in numpy's `PyArray_Scalar`, the memory allocated by `PyObject_Malloc()` is reallocated using `PyObject_Realloc`, which is returning NULL. Time to fix the skipped test of `test_object_realloc` in `test_object.py`. 
-
-##Aug 2, 2016##
------------------
-
-numpy git version: 93240e0d8ea23644a5b7874037e658c54966ff54
-
-pypy version 12bb1db94194 (cpyext-realloc branch)
-
-platform win32
-
-Ran 5850 tests in 400.989s FAILED (KNOWNFAIL=7, SKIP=24, errors=114, failures=56)
-
-Results are comparable to linux. Time to move back to linux and continue improvements there, it is so much easier to debug with gdb. There is stil a naggly crash when pypy exits, perhaps connected to the failing -A cpyext tests on win32, but I'm still working on the 80-20 principle and looking for the bigger wins.
-
-##Aug 4, 2016 (now on linux)##
-------------------------------
-
-numpy git version: 55b766d
-
-pypy version d046815fc8d5
-
-platform Ubuntu x64, 16.04
-
-Ran 6246 tests in 280.476s FAILED (KNOWNFAIL=12, SKIP=25, errors=106, failures=63)
-
-Found that doing `fread()` or `fwrite()` to a FILE* obtained from `PyFile_AsFile()` will mess up the W_File.stream. Added a test, and found the problem. `PyFile_AsFile()` returns a buffered FILE* while PyPy uses a bare OS int fid which is unbuffered. Reading from the `FILE*` in C code messes up the PyPy object. It seems I can "fix" this by forcing the `FILE*` to be unbuffered via `setvbuf()` which is supported on all platforms, but at the cost of less efficient C-API use of the `FILE*`. There is a branch use-file-star-for-file to convert rpython to use `FILE*`, once that lands we can revert this change.
-
-## Aug 5, 2016 ##
------------------
-
-NumPy version 1.12.0.dev0+55b766d
-
-Python version 2.7.10 (01f46383f3ce, Aug 04 2016, 18:37:45)[PyPy 5.3.2-alpha0 with GCC 5.4.0 20160609]
-
-platform Ubuntu x64, 16.04
-
-Found a problem with a test not closing file handles, turned to the [mailing list](https://mail.scipy.org/pipermail/numpy-discussion/2016-August/075877.html) for guidance. In the mean time I skipped the test for pypy.
-
-Ran 6246 tests in 284.958s FAILED (KNOWNFAIL=12, SKIP=26, errors=94, failures=55)
-
-The breakdown of the failures can be seen [here](https://gist.github.com/mattip/d6ee771534a17e4f23192d520e961886), 34 of the failures are due to missing `getrefcount()` and 9 due to missing `getsizeof()`. 22 of the bare `AssertionError: ` come from test_defchararray.py, which should be deprecated. I guess it's time to hack on numpy to make the missing `getrefcount` and `getsizeof` optional, since they do not fit the pypy object and garbage collection model.
-
-## Aug 8, 2016 ##
------------------
-
-NumPy version 1.12.0.dev0+46f8090
-
-Python version 2.7.10 (01f46383f3ce, Aug 04 2016, 18:37:45)[PyPy 5.3.2-alpha0 with GCC 5.4.0 20160609]
-
-platform Ubuntu x64, 16.04
-
-After submitting a pull request to skip the `getsizeof()` and `getrefcount()` tests, (which turned out to be messy since the calls to `getrefcount` are sprinkled throughout the test suite), the current failures are
-
-Ran 6240 tests in 286.345s FAILED (KNOWNFAIL=12, SKIP=33, errors=54, failures=55)
-
-Not quite under the 100 mark but getting close. Next up: implementing using a slice of a PySequcence_Fast, which we never got around to doing. Should not be too involved.
 
 ## Aug 9, 2016 ##
 -----------------
@@ -158,4 +68,135 @@ numpy/core/src/multiarray/numpyos.c:610:18: warning: implicit declaration of fun
 ```
 
 but it compiles cleanly on CPython. ???. Investigating ...
-```
+
+## Aug 8, 2016 ##
+-----------------
+
+NumPy version 1.12.0.dev0+46f8090
+
+Python version 2.7.10 (01f46383f3ce, Aug 04 2016, 18:37:45)[PyPy 5.3.2-alpha0 with GCC 5.4.0 20160609]
+
+platform Ubuntu x64, 16.04
+
+After submitting a pull request to skip the `getsizeof()` and `getrefcount()` tests, (which turned out to be messy since the calls to `getrefcount` are sprinkled throughout the test suite), the current failures are
+
+Ran 6240 tests in 286.345s FAILED (KNOWNFAIL=12, SKIP=33, errors=54, failures=55)
+
+Not quite under the 100 mark but getting close. Next up: implementing using a slice of a PySequcence_Fast, which we never got around to doing. Should not be too involved.
+
+## Aug 5, 2016 ##
+-----------------
+
+NumPy version 1.12.0.dev0+55b766d
+
+Python version 2.7.10 (01f46383f3ce, Aug 04 2016, 18:37:45)[PyPy 5.3.2-alpha0 with GCC 5.4.0 20160609]
+
+platform Ubuntu x64, 16.04
+
+Found a problem with a test not closing file handles, turned to the [mailing list](https://mail.scipy.org/pipermail/numpy-discussion/2016-August/075877.html) for guidance. In the mean time I skipped the test for pypy.
+
+Ran 6246 tests in 284.958s FAILED (KNOWNFAIL=12, SKIP=26, errors=94, failures=55)
+
+The breakdown of the failures can be seen [here](https://gist.github.com/mattip/d6ee771534a17e4f23192d520e961886), 34 of the failures are due to missing `getrefcount()` and 9 due to missing `getsizeof()`. 22 of the bare `AssertionError: ` come from test_defchararray.py, which should be deprecated. I guess it's time to hack on numpy to make the missing `getrefcount` and `getsizeof` optional, since they do not fit the pypy object and garbage collection model.
+
+
+##Aug 4, 2016 (now on linux)##
+------------------------------
+
+numpy git version: 55b766d
+
+pypy version d046815fc8d5
+
+platform Ubuntu x64, 16.04
+
+Ran 6246 tests in 280.476s FAILED (KNOWNFAIL=12, SKIP=25, errors=106, failures=63)
+
+Found that doing `fread()` or `fwrite()` to a FILE* obtained from `PyFile_AsFile()` will mess up the W_File.stream. Added a test, and found the problem. `PyFile_AsFile()` returns a buffered FILE* while PyPy uses a bare OS int fid which is unbuffered. Reading from the `FILE*` in C code messes up the PyPy object. It seems I can "fix" this by forcing the `FILE*` to be unbuffered via `setvbuf()` which is supported on all platforms, but at the cost of less efficient C-API use of the `FILE*`. There is a branch use-file-star-for-file to convert rpython to use `FILE*`, once that lands we can revert this change.
+
+##Aug 2, 2016##
+-----------------
+
+numpy git version: 93240e0d8ea23644a5b7874037e658c54966ff54
+
+pypy version 12bb1db94194 (cpyext-realloc branch)
+
+platform win32
+
+Ran 5850 tests in 400.989s FAILED (KNOWNFAIL=7, SKIP=24, errors=114, failures=56)
+
+Results are comparable to linux. Time to move back to linux and continue improvements there, it is so much easier to debug with gdb. There is stil a naggly crash when pypy exits, perhaps connected to the failing -A cpyext tests on win32, but I'm still working on the 80-20 principle and looking for the bigger wins.
+
+##July 30, 2016##
+-----------------
+
+numpy git version: 93240e0d8ea23644a5b7874037e658c54966ff54
+
+pypy version 0cafa40b38a9
+
+platform win32
+
+Ran 5850 tests in 397.266s FAILED (KNOWNFAIL=7, SKIP=24, errors=206, failures=56)
+
+Still fails to close cleanly, some kind of error during cleanup
+
+Comparing the test output to a linux run; there are tests that fail only on win32 with the message
+`SystemError: Function returned a NULL result without setting an exception`, for instance when calling
+`pypy -c "import numpy as np; a = np.empty(5, dtype='U'); print a[0]"`. It seems to be that linux is `Py_UNICODE_WIDE`, but win32 is not. So in numpy's `PyArray_Scalar`, the memory allocated by `PyObject_Malloc()` is reallocated using `PyObject_Realloc`, which is returning NULL. Time to fix the skipped test of `test_object_realloc` in `test_object.py`. 
+
+##July 29, 2016##
+-----------------
+numpy git version: 93240e0d8ea23644a5b7874037e658c54966ff54
+
+pypy version 9841a4cd0c36
+
+platform win32
+
+test suite does not run to completion, fails in test_array_format
+
+Armin tracked the previous failure down to `PyNumber_Check` calling out to a C-API function, which is sensitive to whether a previous C-API call set the error state. We verified this by looking again at `PyArray_IntpConverter`, which calls `PySequence_Size`. Since np.int64 sets the error state (it has no `__len__` descriptor), the subsequent call to `longlong_float` in `PyNumber_Check` notices that the error state is set, and fails. We settled on a solution that avoids calling out to a C-API function in `PyNumber_Check`, but need to remember this failure chain for future reference since we didn't actually solve the problem.
+
+Next problem - the call in test_array_format to `np.array2string(x, formatter={'int':lambda x: oct(x)})` segfaults (still on win32). This can be simplified to a crash in `oct(np.int32(2))`. Using the debug technique from yesterday, and recompiling everything with `/Od /Zi`, it seems `PyLong_Type.tp_as_number` has a `NULL` value for `nb_oct`. On linux this correctly raises, on windows it happily calls the `NULL` function and crashes.
+
+Note to self - we should try removing all the XXX-marked argument wrapping from the cpython_api decorator, it should shave some time off cpyext calls.
+
+##July 28, 2016##
+-----------------
+
+It turns out building a debug version for win32 is more difficult than simply `make clean & make lldebug0`. Since windows uses a different runtime for true debug builds, all the support libraries must be recompiled to enable the `_DEBUG` flag. However, it is enough to simply edit the Makefile and change the `Ox` flag to `Od`, this is the same as `O0` on Linux. But now how to build a debug version of NumPy? Well, don't. Rather, build a debuggable non-optimized version of Numpy jsut like PyPy with debug information; which means compiling with `/Od /Zi` and linking with `/DEBUG`. Since it seems distutils does not respect the `CFLAGS` environment variable, I needed to modify the `lib-python\2.7\distutils\msvc9compiler.py` and force `self.compile_options` from `/Ox` to `/Od, /Zi` (to be sure it worked, I replaced the options on both win32 and win64), and add `/DEBUG` to `self.ldflags_shared' Once I copied the new *.dll, *.exe, *.pdb to the bin directory of my test virtualenv, and installed numpy into it, I could successfully "attach to process" in the Visual Studio debugger to a pypy running this script `pypy.exe -c "import numpy; import pdb;pdb.set_trace(); numpy.ndaray(numpy.int64(1))"` when the interpreter was waiting at the breakpoint.
+
+Yeah!! after a week I have figured out how to use a MSVC debugger with PyPy and a C-extension module.
+
+Oh, wait, that was just the tooling. Now what is happening? Here is what I discovered so far:
+
+- Numpy int64 is actually PyArrLongLongType_Type. 
+- The tp_as_number functions are set up properly and setting a breakpoint on longlong_float, longlong_int, longlong_long works. 
+- When `PyNumber_Check` is called by `PyArray_IntpConverter` (in `numpy conversion_utils.c`), I can hit the breakpoint inside longlong_float, (called by `space.float_w(w_obj)` in `PyNumber_Check`, and it seems to return cleanly. 
+- However it seems an exception is thrown *around calling longlong_float* so the exception handler in `PyNumberCheck` kicks in and the call fails. I know this because I added some code to the exception handler to try to print the exception (`except OperationError as e: print space.str_w(e.get_w_value(space))`) and I get `An exception was set, but function returned a value` which I assume relates to the call to `space.float_w(w_obj)` which calls `longlong_float`
+
+So need to think about this a bit. How can the longlong_float call succeed but an exception is raised? Why is windows different from linux? GC issues?
+
+## July 25, 2016 (win32) ##
+---------------------------
+
+Ran the tests in windows. Now I get much worse results, about 200 more tests are failing. Comparing with the linux run it turns out windows fails doing `np.ndarray(np.int64())` but succeeds in calling `np.ndarray(np.int32())`. Tracked it down to `numpy/core/src/multiarray/conversion_utils.c`, function `PyArray_IntpConverter`, where it calls `PyNumber_Check`. Added some tests to make sure this is not a simple cpyext failure (pypy commit `419c923b6e54`). Trying to build numpy with --debug, remember that means we need a debug pypy build. Start a translation... 
+
+In the mean time try to track down where nb_int might be failing.
+
+## July 22, 2016 ##
+-------------------
+numpy git version: 93240e0d8ea23644a5b7874037e658c54966ff54
+
+pypy hg version: e7904b16dcf8
+
+platform: ubuntu 64 bit
+
+... and CRASH, segfault. So lets run again, using CFLAGS='-g -O0' to build numpy, and running `gdb --args pypy runtests.py`
+
+This time the tests run to conclusion.
+
+Ran 5886 tests in 384.962s, FAILED (KNOWNFAIL=12, SKIP=27, errors=110, failures=61)
+
+So maybe it comes from c compiler optimizations?
+
+Out of time, will have to continue another day
+
