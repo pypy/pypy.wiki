@@ -2,12 +2,31 @@ In which I document some of my trials and tribulations with cpyext compatibility
 
 [TOC]
 
+## Aug 13, 2016 ##
+------------------
+
+NumPy version 1.12.0.dev0+e38c3d6
+
+Python 2.7.10 (9efa812a5f35+, Aug 12 2016, 14:55:46)
+[PyPy 5.3.2-alpha0 with GCC 5.4.0 20160609] on linux2
+
+Ran 6240 tests in 292.055s FAILED (KNOWNFAIL=6, SKIP=33, errors=38, failures=49)
+
+Sometimes it pays to walk away and come back later. I had placed the `_GNU_SOURCE` too late in
+the include files, and did not notice that the function was still undeclared while building numpy.
+
+After fixing properly, another 7 errors/failures disappeared.
+
+Some of the remaining failures seem to have something to do with the buffer protocol. So I will see what I can dig up there next
+
+
+
 ## Aug 12, 2016 ##
 ------------------
 
 Spent most of the day trying to understand the numpy build system. It turns out the extra defines are a byproduct of numpy removing already-defined `HAVE_*` macros. In `check_math_capabilities` from `core/setup.py`, any macro from `OPTIONAL_STDFUNCS_MAYBE` already in `Python.h` is removed from `OPTIONAL_STDFUNCC` to prevent redefining. So the extra `HAVE_*` attributes were a red herring and a waste of a couple of hours.
 
-But I did find why `strtold_l` is undefinded: it turns out CPython unconditionally defines `_GUN_SOURCE 1`. Adding this to our pyconfig.h cleaned up the warning, but something is still fishy, calling:
+But I did find why `strtold_l` is undefinded: it turns out CPython unconditionally defines `_GNU_SOURCE 1`. Adding this to our pyconfig.h cleaned up the warning, but something is still fishy, calling:
 
 ```
 #!shell
