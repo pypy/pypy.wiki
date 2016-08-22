@@ -2,6 +2,22 @@ In which I document some of my trials and tribulations with cpyext compatibility
 
 [TOC]
 
+## Aug 21, 2016 ##
+------------------
+
+NumPy version 1.12.0.dev0+76eff9c
+
+Python version 2.7.10 (e97ba225e392+, Aug 20 2016, 23:43:07)[PyPy 5.3.2-alpha0 with GCC 5.4.0 20160609]
+
+Ran 6240 tests in 279.571s FAILED (KNOWNFAIL=6, SKIP=33, errors=36, failures=48)
+
+After working on the memoryview-attributes branch, I fixed a total of three tests!
+Looking at the failures, 28 of them come from test_defchararray.py, so time to focus on
+either fixing (if it's simple) or skipping (if it's hard) the deprecated char.array subclass.
+
+(Later...) Found the problem: trying to reassign to a tuple after using it in a function call (in `_vec_string_with_args`). I will submit a patch to upstring numpy. I wonder how many more of these types of issues there are?
+
+
 ## Aug 13, 2016 ##
 ------------------
 
