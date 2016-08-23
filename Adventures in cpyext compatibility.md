@@ -2,6 +2,18 @@ In which I document some of my trials and tribulations with cpyext compatibility
 
 [TOC]
 
+## Aug 23, 2016 ##
+------------------
+
+NumPy version 1.12.0.dev0+76eff9c
+
+Python version 2.7.10 (e97ba225e392+, Aug 20 2016, 23:43:07)[PyPy 5.3.2-alpha0 with GCC 5.4.0 20160609]
+
+Ran 6240 tests in 285.124s FAILED (KNOWNFAIL=6, SKIP=33, errors=36, failures=23)
+
+Fixing the placement of `PyTuple_New()` fixed over 20 tests, now we are down to 59 failures.
+Over 10 appear to be some kind of problem with operator overload for a app-level subclass.
+
 ## Aug 21, 2016 ##
 ------------------
 
