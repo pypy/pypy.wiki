@@ -7,7 +7,7 @@ In which I document some of my trials and tribulations with cpyext compatibility
 
 NumPy version 1.12.0.dev0+4433421
 
-Python version 2.7.10 (f8c6eb0bd12c, Aug 26 2016, 03:04:40)[PyPy 5.4.0 with GCC 5.4.0 20160609]
+Python version 2.7.10 (c32a98778d43, Aug 26 2016, 03:04:40)[PyPy 5.4.0 with GCC 5.4.0 20160609]
 
 Ran 6245 tests in 294.121s FAILED (KNOWNFAIL=6, SKIP=33, errors=21, failures=23)
 
