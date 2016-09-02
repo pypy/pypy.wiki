@@ -1,6 +1,28 @@
-In which I document some of my trials and tribulations with cpyext compatibility, as a warning to those who want to traverse these waters in a new project. My test case is numpy, so posted results relate to the current result of running the numpy test suite (`pypy runtests.py` in the upstream numpy directory)
+In which I (mattip) document some of my trials and tribulations with cpyext compatibility, as a warning to those who want to traverse these waters in a new project. My test case is numpy, so posted results relate to the current result of running the numpy test suite (`pypy runtests.py` in the upstream numpy directory). The general technique is to update numy to latest `HEAD`, then
+
+```
+#!shell
+
+rm -rf build
+CFLAGS '-g -O0' <pypy> setup.py build
+<pypy> runtests.py 2>&1 | tee tests.out
+
+```
+and look through tests.out for something interesting. Once I find a failing test I want to fix, I trim it down to a minimal `test.py` file, run under gdb on a debug version of CPython concurrently with PyPy and try to find what went wrong using python and gdb debugging.
 
 [TOC]
+
+## Sept 2, 2016 ##
+------------------
+
+NumPy version 1.12.0.dev0+90668d0
+
+Python version 2.7.10 (802bf4e38a0d, Sep 02 2016, 06:52:05)[PyPy 5.4.1-alpha0 with GCC 5.4.0 20160609]
+
+Ran 6245 tests in 348.630s FAILED (KNOWNFAIL=6, SKIP=33, errors=21, failures=13)
+
+After a little detour for PyPy2.7 5.4 release, and a bit of fiddling with numpypy to try to use it in testing the buffer interface, I found a small problem with CPyBuffer. Fixing this helped, now need to implement PyObject_GetBuffer using PyMemoryView_GETBUFFER. This is a bit of a rabbit hole,
+since the only way to test on python 2.7 (where array.array does not support the new buffer protocol) is to implement the new buffer protocol on numpypy. Oh well, why not.
 
 ## Aug 26, 2016 ##
 ------------------
