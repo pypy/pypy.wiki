@@ -12,6 +12,22 @@ and look through tests.out for something interesting. Once I find a failing test
 
 [TOC]
 
+## Sept 5, 2016 ##
+------------------
+
+NumPy version 1.12.0.dev0+90668d0
+
+Python version 2.7.10 (52eb4d9855de+, Sep 05 2016, 05:03:19)[PyPy 5.4.1-alpha0 with GCC 5.4.0 20160609]
+
+Ran 6245 tests in 832.712s FAILED (KNOWNFAIL=6, SKIP=33, errors=17, failures=14)
+
+Time to run the tests went up drastically since my computer's fan died so heat protection is 
+kicking in. Another 4 tests passed since I implemented PyMemoryView_GET_BUFFER for byte objects.
+The buffer-interface branch is almost ready for merge, but there is a snag. We leak the CArray
+pointers to the view->strides, view->shape, and view->format. It seems we need to refactor those
+back up into the RPython objects, mimicking the CPython object model :(
+
+
 ## Sept 2, 2016 ##
 ------------------
 
