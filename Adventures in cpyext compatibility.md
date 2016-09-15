@@ -12,6 +12,40 @@ and look through tests.out for something interesting. Once I find a failing test
 
 [TOC]
 
+## Sept 15, 2016 ##
+------------------
+
+Formatting change - first the text, then the results.
+
+Now on new hardware, with clean install of Ubuntu 16.04. Cleaned up and merged the changes to
+PyPy's ``Py_buffer`` C-API object to add space for the ``format``, ``strides``, ``shape`` arrays. 
+This solves the
+problem of memory leakage since deallocating the Py_buffer also frees the associated memory.
+
+Next target ``ndarray.resize``. NumPy uses refcount semantics to determine if a ``ndarray``'s
+buffer can safely be resized without destroying other variables that may reference it's buffer.
+After a discussion on IRC of possible techniques to overcome this, we decided to simply disallow
+the method, (which tries to resize in-place) and to recommend use of `numpy.resize`` which copies.
+I issued a pull request to NumPy to implement this.
+
+Now to tackle the remaining "TypeError: expected a readable buffer object" errors. These seem to occur
+when calling ``PyObject_AsReadBuffer`` on an app-level class which inherits from a C-API defined type,
+i.e. when using ``np.record``. Writing some tests on the ``buffer-interface2`` branch quickly exposed two problems. The first was a need to use the RPython method ``str_getreadbuffer`` (which cleverly uses a
+``pyobj``'s storage as the readbuffer for a RPython ``w_str`` for subclasses of ``w_str``. The second
+was that our system for creating a type pyobj from a RPython w_type and filling in all the method slots
+depends on the use of dunder methods ``__str__`` -> ``tp_str`` and so on. But in the case of the
+``tp_as_buffer`` methods, there is no corresponding dunder method. Headway into this problem was made
+for `bf_getbuffer`` by creating a PyPy-specific ``-_buffer__`` method. Rather than extending this
+somewhat cumbersome technique, I prefered to simply copy any missing methods from the already-wrapped
+methods in the first base class that implements them. Results: three more errors gone. There are still
+three more buffer-related failures.
+
+NumPy version 1.12.0.dev0+9bcf40d
+
+Python version 2.7.10 (1079c793b219+, Sep 14 2016, 20:19:19)[PyPy 5.5.0-alpha0 with GCC 5.4.0 20160609]
+
+Ran 5896 tests in 237.877s FAILED (KNOWNFAIL=6, SKIP=35, errors=14, failures=16)
+
 ## Sept 5, 2016 ##
 ------------------
 
