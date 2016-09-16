@@ -12,6 +12,19 @@ and look through tests.out for something interesting. Once I find a failing test
 
 [TOC]
 
+## Sept 16, 2016 ##
+------------------
+
+After trying a number of alternatives, I settled on a fallback path to call old ``bf_getwritebuffer`` or
+``bf_getreadbuffer`` if the newer ``bf_getbuffer`` fails (and correspondingly, call the one of old ones if 
+``bf_getbuffer`` fails first).
+
+NumPy version 1.12.0.dev0+fcf039f
+
+Python version 2.7.10 (ae44485a5595+, Sep 16 2016, 12:56:07)[PyPy 5.5.0-alpha0 with GCC 5.4.0 20160609]
+
+Ran 5896 tests in 237.896s FAILED (KNOWNFAIL=6, SKIP=35, errors=12, failures=16)
+
 ## Sept 15, 2016 ##
 ------------------
 
