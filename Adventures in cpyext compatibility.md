@@ -12,6 +12,27 @@ and look through tests.out for something interesting. Once I find a failing test
 
 [TOC]
 
+## Sept 18, 2016 ##
+------------------
+
+Looking at a formatting error, there was an "long expected, int received" TypeError. Investigating lead to
+``PyLong_FromLongLong`` returning a ``PyIntObject`` not a ``PyLongObject``. Trying to fix this exposed a
+problem creating ``W_LongObject``s from ``r_bigints``, and if that is all gibberish to you that's OK cuz it
+took @arigo to fix the mess in commit 8bbafbedd0b2. Thanks @arigo!
+
+On to the next failure, a cryptic "no file with expected extention" OSError. It turns out the ``imp`` and
+``sys`` modules each hold a dictionary, returned by ``get_config_vars()``, and the ``'SO'`` entry describes the suffix used to find a c-extension compiled module. PyPy uses ``.pypy41.so`` on Linux, but the value in
+the dictionary was the CPython extension ``.so``. Fixing this allowed nose to collect more tests, so the
+results are a bit different now
+
+NumPy version 1.12.0.dev0+8c1ca4c
+
+Python version 2.7.10 (a3e17bbc7b47, Sep 17 2016, 20:25:08)[PyPy 5.5.0-alpha0 with GCC 5.4.0 20160609]
+
+Ran 5959 tests in 232.556s FAILED (KNOWNFAIL=6, SKIP=35, errors=10, failures=16)
+
+
+
 ## Sept 16, 2016 ##
 ------------------
 
