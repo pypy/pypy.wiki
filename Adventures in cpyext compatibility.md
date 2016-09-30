@@ -12,6 +12,47 @@ and look through tests.out for something interesting. Once I find a failing test
 
 [TOC]
 
+## Sept 30, 2016 ##
+------------------
+
+Spent quite a while analyzing some method lookup failures, when gentype methods are getting called on
+PyPy and either complex-specific ones or None are called on CPython. It seems a couple of things were
+involved. First, NumPy calls ``PyType_Ready`` on the user-defined NumPy types, but later (when importing
+scalar math) overrides many of the tp_as_number functions with new ones. While not strictly prohibited
+by the documented functioning of ``PyType_Ready``, PyPy finds it problematic to deal with this. The problem
+is that as part of the PyType_Ready processing, PyPy wraps the function pointer in a RPython method. So
+rather than storing the pointer itself, cpyext now stores the pointer-to-function-pointer, allowing it to
+be assinged to later. However, this whole wrapping procedure is triggered by such a function pointer existing
+when ``PyType_Ready`` is called. All the float and complex types were calling ``PyType_Ready`` with a ``NULL``
+pointer in ``tp_as_number``, so the slots were not reserved. This was fixed in a pull request to Numpy.
+
+There were also some minor CPython-PyPy incompatibilities, with ``'a'.strip(buffer(' ')`` raising an error
+in CPython, and a stray comma in a warning message turning the message into a tuple.
+
+I also found an incompatibility with ``__rmod__``, ``__radd__`` on ``np.string_`` types. PyPy resolves these
+by traversing the mro(), and finds generic.__radd__, where CPython does not. It is not clear yet how to fix
+this, I proposed a fix to PyPy on the rmod,radd branch but am hesitant to change this wothout further comment.
+
+Now I am down to under 20 failures, with __hash__ and memoryview still failing
+```
+#!python
+
+
+
+x = np.array(([[1, 2], [3, 4]],), dtype=[('a', ('i', (2, 2)))])
+y = memoryview(x)
+assert y.format == 'T{(2,2)i:a:}'
+assert y.shape == None # FAILS
+assert y.ndim == 0
+assert y.strides == None 
+assert y.suboffsets == None
+assert y.itemsize == 16
+
+assert np.array([]).__hash__ is None # actual test is isinstance(x, collections.Hashable)
+```
+
+
+
 ## Sept 18, 2016 ##
 ------------------
 
