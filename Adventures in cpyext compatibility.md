@@ -12,6 +12,20 @@ and look through tests.out for something interesting. Once I find a failing test
 
 [TOC]
 
+## Oct 4, 2016 ##
+------------------
+
+The ``memoryview`` problems were due to a low limit on the length of the format string PyPy
+uses in the ``Py_buffer`` in ``PyMemoryView_GET_BUFFER`` and ``PyObject_GetBuffer``. We took an
+easy path for Py_buffer - the format, strides, and shape arrays are all fixed-length and allocated
+with the ``Py_buffer`` c-structure. Once I upped the format limit to 128, many more tests pass.
+
+The __hash__ problems are similar to the __radd__ and __rmod__ ones - the wrong function is called
+due to an improper method resolution. I will have to think a bit more about how to solve them.
+
+The next problem: NumPy ndarrays created with the `` UPDATEIFCOPY`` flag do too much work when the __del__ method is called. Since PyPy does not call the desctructor as reliably as CPython, the desired copy procedure is not called (the code actually lives in ``array_dealloc()``. 
+
+
 ## Sept 30, 2016 ##
 ------------------
 
