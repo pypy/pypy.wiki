@@ -12,6 +12,28 @@ and look through tests.out for something interesting. Once I find a failing test
 
 [TOC]
 
+## Oct 17, 2016 ##
+------------------
+
+NumPy version 1.12.0.dev0+b8da06b
+
+Python version 2.7.12 (805c9cde0fb5, Oct 16 2016, 23:09:39)[PyPy 5.5.0-alpha0 with GCC 4.8.2]
+
+Ran 6340 tests in 290.575s FAILED (KNOWNFAIL=6, SKIP=33, errors=5, failures=7)
+
+Note that these results are with the current HEAD of both numpy and pypy. Problems remaining::
+
+- ``__hash__``, ``__radd__``, and ``__rmod__`` should fail in the lookup, but traverse up the
+  mro and find the ``numpy.generic`` implementation. I have begun trying to solve this on the
+  rmod-radd-slots branch, but am not happy with the solution.
+
+- I have been unable to resolve the issues created by wrapping the ``__buffer__`` attribute
+  on built-in types to the ``tp_as_buffer.bf_getbuffer`` C-API slot. I committed hacks to
+  work around it, but it would be better to resolve the issue
+
+- ``nditer`` depends on the ``UPDATEIFCOPY`` flag, which triggers a copy when ``__del__``
+  is called. This requires a work-around in NumPy.
+
 ## Oct 4, 2016 ##
 ------------------
 
