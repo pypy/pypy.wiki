@@ -12,6 +12,20 @@ and look through tests.out for something interesting. Once I find a failing test
 
 [TOC]
 
+## Oct 19, 2016 ##
+------------------
+
+Today I tried pandas and wxPython. 
+
+Pandas was relatively painless to try, simple git clone from github, then ``pypy setup.py build_exe --inplace``. I needed to disable the ``manglenat()``
+function which directly manipulates a datetime struct, but once I did that it built. Of course, it
+segfaulted when trying to load, I spent much of the rest of the day tracking it down. The results
+are on the missing-tp_new branch, culminating in commit b17ba1051274 which shows the crux of the
+problem.
+
+On the side I tried wxPython, which turns out has a nice hidden github repo at https://github.com/wxWidgets/Phoenix. I did need to create my own pypy-config script, based on the debian python27-config which I found in /usr/bin. I quickly hit some snags, some of our function declarations are non-standard, and the sip wrappers directly access fields of c-structures that on PyPy are opaque.
+Hopefully it will not be too much work to get everyting working.
+
 ## Oct 17, 2016 ##
 ------------------
 
