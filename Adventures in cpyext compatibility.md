@@ -1,3 +1,4 @@
+(up to Oct 2016 and the PyPy2.7-v5.6 release)
 In which I (mattip) document some of my trials and tribulations with cpyext compatibility, as a warning to those who want to traverse these waters in a new project. My test case is numpy, so posted results relate to the current result of running the numpy test suite (`pypy runtests.py` in the upstream numpy directory). The general technique is to update numy to latest `HEAD`, then
 
 ```
