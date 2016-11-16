@@ -18,4 +18,4 @@
 
 * [[Adventures in cpyext compatibility|Adventures in cpyext compatibility]] a sort of blog about progress with numpy and cpyext, up to Oct 2016 and the release of PyPy2.7-v5.6
 
-* [[cpyext_2_:_cython|cpyext 2: cython]] Continuing the cpyext adventure with cython
+* [[cpyext_2_-_cython|cpyext 2 - cython]] Continuing the cpyext adventure with cython
