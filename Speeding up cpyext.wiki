@@ -1,5 +1,7 @@
 = Speeding up cpyext =
 
+(this page is of historical importance only, we now track any PyObject with a w_obj and link them using gc hooks)
+
 cpyext is PyPy's emulation of the CPython C-API. It allows PyPy to integrate CPython extension modules. Emulating this API involves a certain overhead that results in it being slower (and sometimes substantially slower) than the native C-API in CPython.
 
 This page collects ideas on how to speed up this emulation.
