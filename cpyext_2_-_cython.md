@@ -17,3 +17,20 @@ After fixing most of the places where cython forces a newly allocated PyTuple be
 
 pypy runtests.py annotation_typing --xml-output TEST_XML --no-cleanup --no-refnanny -vv 2>&1 |tee ../test_cython.txt
 ```
+
+## Nov 24, 2016 ##
+------------------
+
+Backing up a step, how to duplicate this work. Download a nightly tarball from http://buildbot.pypy.org/nightly/trunk and create a virtualenv with it. Then call
+
+``path/to/pypy/bin/pip install git+https://github.com/numpy/numpy.git``
+
+and run tests with
+
+``pypy runtests.py --no-refnanny -vv --no-cpp 2>&1 | tee ../test_cython.txt``
+
+After fixing a few simple issues, and discovering the --no-cpp flag, I now get
+
+Ran 4632 tests in 931.486s FAILED (failures=80, errors=18, skipped=1)
+
+Issued first pull request against the list of skipped tests when run with PyPy
