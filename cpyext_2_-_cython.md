@@ -2,6 +2,19 @@ In which I (mattip) document cpyext compatibility progress, this time with cytho
 
 [TOC]
 
+## Dec 26, 2016 ##
+------------------
+
+Wow, that took a while. I dived deep into a rabbit hole examining PyPy's handling of 
+``PyBuffer``s, in the set of functions ``PyObject_GetBuffer`` and ``PyMemoryView_GET_BUFFER``.
+I learned how to create a finalizer, which is called earlier in object descruction than a
+full-blown ``__del__`` method so it can do more (but not too much). I also found a few leaked
+references and memory, all due to the urging of the [pybind11](https://github.com/pybind/pybind11) devs who filed PyPy issues and pushed us to fix them.
+
+All the work took place on the better-Py_Dict and issue2444 branches, and will be merged soon I hope. There is still at least one more buffer interface issue 2453, I will be taking a look at
+this next. Hopefully soon I will return to cython, with the ultimate goal of being able to run
+Pandas.  
+
 ## Nov 16, 2016 ##
 ------------------
 
