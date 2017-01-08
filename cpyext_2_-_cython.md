@@ -2,6 +2,15 @@ In which I (mattip) document cpyext compatibility progress, this time with cytho
 
 [TOC]
 
+## Jan 8, 2017 ##
+-----------------
+
+Pandas now loads and runs using the ``pypy-fixes`` branch (hopefully the pandas devs will 
+merge it soon) and the ``missing-tp_new`` branch of PyPy. Testing pandas quickly eats up
+all available memory. We used to have a LeakTest class that would check references at
+method teardown to try to discover reference leaks in the cpyext layer, I guess I need to
+recreate a similar mechanism in order to find where I create long-lived objects. 
+
 ## Dec 26, 2016 ##
 ------------------
 
