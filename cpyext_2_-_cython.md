@@ -2,6 +2,16 @@ In which I (mattip) document cpyext compatibility progress, this time with cytho
 
 [TOC]
 
+## Jan 17, 2017 ##
+------------------
+
+Pandas's HEAD now can import on a PyPy nightly from today, all the merging needed has been
+completed. However, the test suite crashes and some of the objects are never collected by
+the GC. This is due to the extensive use of Cython in Pandas. In C, Cython allocates directly
+with malloc, so the PyPy garbage collector has no idea how large an object is. While correctly
+running the tp_dealloc function when collecting the objects, unfortunately the garbage 
+collector does not even try since it thinks the allocated memory is much smaller than reality.
+
 ## Jan 8, 2017 ##
 -----------------
 
