@@ -13,6 +13,13 @@ and look through tests.out for something interesting. Once I find a failing test
 
 [TOC]
 
+## Jan 17, 2017 ##
+------------------
+
+A short entry to close out this series: Numpy 1.12 was released, and I am happy that PyPy 5.6
+and up can simply pip install it, no special hacks or fixes needed. Only the ``updateifcopy``
+flag on nditers does not work, every other failure should be reported as an issue.
+
 ## Oct 19, 2016 ##
 ------------------
 
@@ -456,4 +463,3 @@ Ran 5886 tests in 384.962s, FAILED (KNOWNFAIL=12, SKIP=27, errors=110, failures=
 So maybe it comes from c compiler optimizations?
 
 Out of time, will have to continue another day
-
