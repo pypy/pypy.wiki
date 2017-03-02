@@ -2,6 +2,26 @@ In which I (mattip) document cpyext compatibility progress, this time with cytho
 
 [TOC]
 
+## Mar 2, 2017 ##
+
+(antocuni's notes after the PyPy sprint)
+I tried to run pandas tests on PyPy. The first thing I noticed is that a lot of tests fail because pandas call numpy.array.resize() with its default argument refcheck=True, which is not supported on PyPy.
+We need to think about it because this makes almost all numpy+python programs around broken on PyPy; the error message suggests to pass refcheck=False, but maybe emitting a warning would be better?
+To go further, I patched numpy to allow refcheck=True even on PyPy.
+
+Then I tried to run pandas tests and I went out of memory. After a bit of investigation, it turned out that PyPy leaks memory when you call memoryview() on a numpy array (this was called only very indirectly by cython on pandas, but the actual leak was pypy fault). I fixed the memory leak in the fix-cpyext-releasebuffer branch, which is not merged yet at the time of writing.
+
+Then, I tried to run tests again but found another leak. After a lot of trial/error/bisection, I managed to produce a small example which shows the leak, which is available from this gist:
+https://gist.github.com/antocuni/9cbdaf80c7f53a80635a9e1f58b393ec
+
+I tried to run the example with valgrind --tool=massif: the resulting graph shows a leak but it's not clear what is the cause. It seems that we are leaking both in the "red" and "orange" zones:
+
+![Screenshot from 2017-03-02 15-19-33.png](https://bitbucket.org/repo/R7AbB/images/3057947869-Screenshot%20from%202017-03-02%2015-19-33.png)
+
+The red zone are probably normal pypy GC objects; the orange zone are raw_malloced objects, which seems to be created by pypy_g_BaseCPyTypeDescr_allocate.
+
+It is possible that this is not an actual leak but just a limitation of the current PyPy GC: as Armin pointed out, our GC is currently unable to free the memory is there is a cycle of references which involves both GC objects and PyObject*. It might be the case, but I could not manage to find an obvious spot by looking at the pandas source code.
+
 ## Jan 17, 2017 ##
 ------------------
 
