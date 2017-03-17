@@ -3,6 +3,7 @@ In which I (mattip) document cpyext compatibility progress, this time with cytho
 [TOC]
 
 ## Mar 2, 2017 ##
+------------------
 
 (antocuni's notes after the PyPy sprint)
 I tried to run pandas tests on PyPy. The first thing I noticed is that a lot of tests fail because pandas call numpy.array.resize() with its default argument refcheck=True, which is not supported on PyPy.
