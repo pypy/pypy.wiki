@@ -1,6 +1,15 @@
-In which I (mattip) document cpyext compatibility progress, this time with cython.
+In which we document cpyext compatibility progress, this time with cython and pandas.
 
 [TOC]
+
+## Mar 19, 2017 ##
+------------------
+
+progress, using the pypy-refcheck branch of pandas from https://github.com/mattip/pandas, which
+exposes a recheck=True argument to some panda's functions and sets it to False where safe, we now
+can run the pandas test suite to the end. It does "leak" memory, I needed ot have 5GB available,
+but that was with the matplotlib tests as well. Many of the matplotlib tests fail since we
+do not support their tkagg backend.
 
 ## Mar 2, 2017 ##
 ------------------
