@@ -2,6 +2,19 @@ In which we document cpyext compatibility progress, this time with cython and pa
 
 [TOC]
 
+## April 27, 2017 ##
+--------------------
+
+PyPy 5.7 was released, which changed the default GC rootfinder strategy to shadowstack, which
+introduced a subtle bug that took a few weeks to find. I (@mattip) also found a few more places
+where refcheck=False should be exposed, and pandas itself updated to a v0.20.0 release candidate.
+Test can run to completion using the pypy ``cpyext-obj-stealing`` branch, but we fail many of the
+tests. Even without matplotlib, the results are
+
+Ran 9906 tests in 1409.370s FAILED (SKIP=756, errors=1393, failures=48)
+
+next up - analyze the failures
+
 ## Mar 19, 2017 ##
 ------------------
 
