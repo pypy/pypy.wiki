@@ -6,7 +6,9 @@ In which we document cpyext compatibility progress, this time with cython and pa
 -----------------
 
 Found a memory checker for pytest, but it had an [issue](https://github.com/eli-b/pytest-memory-usage/issues/2) with PyPy. Not sure if this will help, but at least now I have a report via
-``psutils`` on memory delta after each test, and after running ``gc.collect``. I needed to run the test suite one-directory-at-a-time in order to complete the tests.
+``psutils`` on memory delta after each test, and after running ``gc.collect``. I needed to run the test suite one-directory-at-a-time in order to complete the tests. A major offender seems to be
+``pandas/tests/indexing/test_indexing.py::TestMisc::test_indexer_caching`` which passes but
+increases 944MB, and runs for ~11 seconds, so maybe a good candidate to find a leak?
 
 ## April 27, 2017 ##
 --------------------
