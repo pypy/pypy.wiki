@@ -2,6 +2,12 @@ In which we document cpyext compatibility progress, this time with cython and pa
 
 [TOC]
 
+## May 2, 2017 ##
+-----------------
+
+Found a memory checker for pytest, but it had an [issue](https://github.com/eli-b/pytest-memory-usage/issues/2) with PyPy. Not sure if this will help, but at least now I have a report via
+``psutils`` on memory delta after each test, and after running ``gc.collect``. I needed to run the test suite one-directory-at-a-time in order to complete the tests.
+
 ## April 27, 2017 ##
 --------------------
 
