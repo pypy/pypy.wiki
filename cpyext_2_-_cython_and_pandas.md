@@ -5,7 +5,7 @@ In which we document cpyext compatibility progress, this time with cython and pa
 ## May 12, 2017 ##
 ------------------
 
-After finding a number of places where pandas catches a ``TypeError`` when converting a python object to ``int``, while cython on PyPy raises a ``ValueError``, I use the following (taken from pandas' ``test_fast`` script::
+After this patch to cython for issue 1704 https://github.com/cython/cython/pull/1704/files, and using pandas HEAD, I use the following (taken from pandas' ``test_fast`` script::
 
 ```
 #!shell
@@ -16,9 +16,9 @@ $(ulimit -v 5000000; p=../pypy-latest/bin/pypy; \
 ```
 and get
  
-306 failed, 8677 passed, 1093 skipped, 19 xfailed, 1 xpassed in 3330.02 seconds
+268 failed, 8822 passed, 1386 skipped, 3 xfailed, 2 error in 1359.61 seconds
 
-So still more work to do, but progress. I also discovered the ``--lf`` option to pytest and the file ``.cache/v/cache/lastfailed`` which should make rerunning the tests much easier
+So still more work to do, but progress. I also discovered the ``--lf`` option to pytest and the file ``.cache/v/cache/lastfailed`` which should make rerunning the tests much easier. The breakdown of test failures should be available here https://gist.github.com/mattip/9b39ded038d3c3f4a344bcb03d675b3b
 
 
 ## May 2, 2017 ##
