@@ -2,6 +2,12 @@ In which we document cpyext compatibility progress, this time with cython and pa
 
 [TOC]
 
+## June 3, 2017 ##
+------------------
+
+Both pandas and numpy accepted some patches, so now using HEAD on pypy, numpy, pandas results in
+268 failed, 9064 passed, 1837 skipped, 6 xfailed, 2 error in 1175.75 seconds. The breakdown of test failures should be available here https://gist.github.com/mattip/9b39ded038d3c3f4a344bcb03d675b3b
+
 ## May 12, 2017 ##
 ------------------
 
@@ -18,8 +24,7 @@ and get
  
 268 failed, 8822 passed, 1386 skipped, 3 xfailed, 2 error in 1359.61 seconds
 
-So still more work to do, but progress. I also discovered the ``--lf`` option to pytest and the file ``.cache/v/cache/lastfailed`` which should make rerunning the tests much easier. The breakdown of test failures should be available here https://gist.github.com/mattip/9b39ded038d3c3f4a344bcb03d675b3b
-
+So still more work to do, but progress. I also discovered the ``--lf`` option to pytest and the file ``.cache/v/cache/lastfailed`` which should make rerunning the tests much easier. 
 
 ## May 2, 2017 ##
 -----------------
