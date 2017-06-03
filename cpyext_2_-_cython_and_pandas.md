@@ -6,7 +6,10 @@ In which we document cpyext compatibility progress, this time with cython and pa
 ------------------
 
 Both pandas and numpy accepted some patches, so now using HEAD on pypy, numpy, pandas results in
-268 failed, 9064 passed, 1837 skipped, 6 xfailed, 2 error in 1175.75 seconds. The breakdown of test failures should be available here https://gist.github.com/mattip/9b39ded038d3c3f4a344bcb03d675b3b
+
+268 failed, 9064 passed, 1837 skipped, 6 xfailed, 2 error in 1175.75 seconds
+
+The breakdown of test failures should be available here https://gist.github.com/mattip/9b39ded038d3c3f4a344bcb03d675b3b
 
 ## May 12, 2017 ##
 ------------------
