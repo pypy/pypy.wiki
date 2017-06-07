@@ -16,6 +16,6 @@
 
 * [[GSOC 2014|Ideas for Google Summer of Code 2014]]
 
-* [[Adventures in cpyext compatibility|Adventures in cpyext compatibility]] a sort of blog about progress with numpy and cpyext, up to Oct 2016 and the release of PyPy2.7-v5.6
+* [[Adventures in cpyext compatibility (ended)|Adventures in cpyext compatibility]] a sort of blog about progress with numpy and cpyext, up to Oct 2016 and the release of PyPy2.7-v5.6
 
 * [[cpyext_2_-_cython and pandas|cpyext 2 - cython and pandas]] Continuing the cpyext adventure with cython
