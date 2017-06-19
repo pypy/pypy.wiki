@@ -2,6 +2,67 @@ In which we document cpyext compatibility progress, this time with cython and pa
 
 [TOC]
 
+## June 19, 2017 ##
+-------------------
+
+Issued a pull request to handle ``updateifcopy``, which used to rely on refcount semantics. Now a run of NumPy tests on the nightly after today's commit 6d81023ea3fe, yeild sthe following output:
+
+
+```
+#!python
+
+$ ../pypy-test/bin/python runtests.py 
+Building, see build.log...
+Build OK
+Running unit tests for numpy
+NumPy version 1.14.0.dev0+f012769
+NumPy relaxed strides checking option: True
+NumPy is installed in /home/matti/pypy_stuff/numpy/build/testenv/site-packages/numpy
+Python version 2.7.13 (6d81023ea3fe, Jun 19 2017, 17:02:48)[PyPy 5.9.0-alpha0 with GCC 5.4.0 20160609]
+nose version 1.3.7
+................F
+======================================================================
+ERROR: test_add_doc (test_function_base.TestAdd_newdoc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/matti/pypy_stuff/numpy/build/testenv/site-packages/numpy/testing/decorators.py", line 147, in skipper_func
+    return f(*args, **kwargs)
+  File "/home/matti/pypy_stuff/numpy/build/testenv/site-packages/numpy/lib/tests/test_function_base.py", line 3393, in test_add_doc
+    self.assertEqual(np.core.flatiter.index.__doc__[:len(tgt)], tgt)
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_collections_hashable (test_multiarray.TestHashing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/matti/pypy_stuff/numpy/build/testenv/site-packages/numpy/core/tests/test_multiarray.py", line 6693, in test_collections_hashable
+    self.assertFalse(isinstance(x, collections.Hashable))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_scripts.test_f2py
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/matti/pypy_stuff/pypy-test/site-packages/nose/case.py", line 197, in runTest
+    self.test(*self.arg)
+  File "/home/matti/pypy_stuff/numpy/build/testenv/site-packages/numpy/testing/decorators.py", line 147, in skipper_func
+    return f(*args, **kwargs)
+  File "/home/matti/pypy_stuff/numpy/build/testenv/site-packages/numpy/tests/test_scripts.py", line 93, in test_f2py
+    assert_(success, msg)
+  File "/home/matti/pypy_stuff/numpy/build/testenv/site-packages/numpy/testing/utils.py", line 92, in assert_
+    raise AssertionError(smsg)
+AssertionError: Warning: neither f2py nor f2py2 nor f2py2.7 found in path
+
+----------------------------------------------------------------------
+Ran 6588 tests in 143.643s
+
+FAILED (KNOWNFAIL=6, SKIP=32, errors=1, failures=2)
+
+```
+I do not know if we have a solution for the ``test_add_doc`` failure, and the ``hashable`` one should probably just be skipped.
+
+
+
 ## June 3, 2017 ##
 ------------------
 
