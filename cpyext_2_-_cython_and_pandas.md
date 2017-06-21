@@ -2,6 +2,57 @@ In which we document cpyext compatibility progress, this time with cython and pa
 
 [TOC]
 
+## June 20, 2017 ##
+-------------------
+
+Using the latest PyPy2 nightly and NumPy including the ``updateifcopy`` fix from 
+[here](https://github.com/mattip/numpy/tree/refactor-updateifcopy) (which is a 
+[numpy pull request](https://github.com/numpy/numpy/pull/9269) but will need work
+before being accepted), the latest Pandas head crashes for me. I needed to use the ``--box`` argument to pytest-xdist. In more detail, I tried using the following command
+
+```
+#!shell
+
+$(ulimit -v 5000000; p=../pypy-test/bin/pypy; \
+  export PYTHONHASHSEED=$($p -c 'import random; \
+  print(random.randint(1, 4294967295))'); \
+  $p -mpytest pandas --skip-slow --skip-network --memory-usage \
+  --boxed -n4 -v 2>&1 | tee ../test_pandas.txt)
+```
+which utilizes the pytest-memory-usage plugin with a
+[patch for pypy](https://github.com/eli-b/pytest-memory-usage/issues/2)
+and the pytest-xdist package for running each test in a boxed process.
+
+Tests now ran to completion, and gave me:
+
+```
+#!python
+============================= test session starts ==============================
+platform linux2 -- Python 2.7.13[pypy-5.9.0-alpha], pytest-3.1.2, py-1.4.34, pluggy-0.4.0 -- /home/matti/pypy_stuff/pypy-test/bin/pypy
+cachedir: .cache
+rootdir: /home/matti/pypy_stuff/pandas, inifile: setup.cfg
+plugins: memory-usage-0.1.0, xdist-1.17.1
+gw0 I / gw1 I / gw2 I / gw3 I
+
+[gw0] linux2 Python 2.7.13 cwd: /home/matti/pypy_stuff/pandas
+[gw1] linux2 Python 2.7.13 cwd: /home/matti/pypy_stuff/pandas
+[gw2] linux2 Python 2.7.13 cwd: /home/matti/pypy_stuff/pandas
+[gw3] linux2 Python 2.7.13 cwd: /home/matti/pypy_stuff/pandas
+[gw0] Python 2.7.13 (6d81023ea3fe, Jun 20 2017, 14:06:44) -- [PyPy 5.9.0-alpha0 with GCC 5.4.0 20160609]
+[gw2] Python 2.7.13 (6d81023ea3fe, Jun 20 2017, 14:06:44) -- [PyPy 5.9.0-alpha0 with GCC 5.4.0 20160609]
+[gw1] Python 2.7.13 (6d81023ea3fe, Jun 20 2017, 14:06:44) -- [PyPy 5.9.0-alpha0 with GCC 5.4.0 20160609]
+[gw3] Python 2.7.13 (6d81023ea3fe, Jun 20 2017, 14:06:44) -- [PyPy 5.9.0-alpha0 with GCC 5.4.0 20160609]
+gw0 [11199] / gw1 [11199] / gw2 [11199] / gw3 [11199]
+
+scheduling tests via LoadScheduling
+...
+
+
+261 failed, 9065 passed, 1867 skipped, 6 xfailed, 1 error in 1560.98 seconds
+```
+
+
+
 ## June 19, 2017 ##
 -------------------
 
