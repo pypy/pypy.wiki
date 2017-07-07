@@ -2,6 +2,75 @@ In which we document cpyext compatibility progress, this time with cython and pa
 
 [TOC]
 
+## July 7, 2017 ##
+
+Using a PyPy2 from the cpyext-add_newdocs branch, and NumPy from the refactor-updateifcopy branch,
+I now have only a single failure, which for me also fails on CPython. For posterity, here are the results of a test run:
+
+
+```
+#!sh
+
+$ ../pypy-test/bin/pypy runtests.py 
+Building, see build.log...
+Build OK
+Running unit tests for numpy
+NumPy version 1.14.0.dev0+6dc0c65
+NumPy relaxed strides checking option: True
+NumPy is installed in /home/matti/pypy_stuff/numpy/build/testenv/site-packages/numpy
+Python version 2.7.13 (b2f03ffd8457, Jul 07 2017, 07:54:14)[PyPy 5.9.0-alpha0 with GCC 5.4.0 20160609]
+nose version 1.3.7
+.......F
+======================================================================
+FAIL: test_scripts.test_f2py
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/matti/pypy_stuff/pypy-test/site-packages/nose/case.py", line 197, in runTest
+    self.test(*self.arg)
+  File "/home/matti/pypy_stuff/numpy/build/testenv/site-packages/numpy/testing/decorators.py", line 147, in skipper_func
+    return f(*args, **kwargs)
+  File "/home/matti/pypy_stuff/numpy/build/testenv/site-packages/numpy/tests/test_scripts.py", line 93, in test_f2py
+    assert_(success, msg)
+  File "/home/matti/pypy_stuff/numpy/build/testenv/site-packages/numpy/testing/utils.py", line 92, in assert_
+    raise AssertionError(smsg)
+AssertionError: Warning: neither f2py nor f2py2 nor f2py2.7 found in path
+
+----------------------------------------------------------------------
+Ran 6588 tests in 157.434s
+
+FAILED (KNOWNFAIL=6, SKIP=30, failures=1)
+```
+I made sure all the adddocs calls were passing by modifying the NumPy source code
+
+
+```
+#!diff
+
+diff --git a/numpy/lib/function_base.py b/numpy/lib/function_base.py
+index 8ee6a54..b1da22f 100644
+--- a/numpy/lib/function_base.py
++++ b/numpy/lib/function_base.py
+@@ -4536,11 +4536,17 @@ def add_newdoc(place, obj, doc):
+         new = getattr(__import__(place, globals(), {}, [obj]), obj)
+         if isinstance(doc, str):
+             add_docstring(new, doc.strip())
++            if new.__doc__ != doc.strip():
++                print('add_docstring failed for', new)
+         elif isinstance(doc, tuple):
+             add_docstring(getattr(new, doc[0]), doc[1].strip())
++            if getattr(new, doc[0]).__doc__ != doc[1].strip():
++                print('add_docstring failed for', new, doc[0], getattr(new, doc[0]))
+         elif isinstance(doc, list):
+             for val in doc:
+                 add_docstring(getattr(new, val[0]), val[1].strip())
++                if getattr(new, val[0]).__doc__ != val[1].strip():
++                    print('add_docstring failed for', new, val[0], getattr(new, val[0]))
+     except:
+         pass
+
+```
+
+
 ## June 20, 2017 ##
 -------------------
 
