@@ -5,11 +5,12 @@ In which we document cpyext compatibility progress, this time with cython and pa
 ## July 7, 2017 ##
 
 Using a PyPy2 from the cpyext-add_newdocs branch, and NumPy from the refactor-updateifcopy branch,
-I now have only a single NumPy failure, which for me also fails on CPython. Pandas tests (using the xdist run as in the May 12 report below) completes much faster, I now get
+I now have only a single NumPy failure, which for me also fails on CPython. Pandas tests (using the xdist run as in the May 12 report below) completes, I now get
 
 ```
 267 failed, 9087 passed, 1631 skipped, 6 xfailed in 702.07 seconds
 ```
+For a sorted listing of 258 of the failures, see https://gist.github.com/mattip/9b39ded038d3c3f4a344bcb03d675b3b
 
 I did make this test change to prevent creating many many PyIntObject objects when creating the ndarray from a list
 
