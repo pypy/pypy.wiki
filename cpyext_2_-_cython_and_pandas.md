@@ -2,7 +2,17 @@ In which we document cpyext compatibility progress, this time with cython and pa
 
 [TOC]
 
+## July 12, 2017
+----------------
+
+Pandas is now down to ~150 errors since I found [the cause](https://bitbucket.org/pypy/pypy/commits/26b88e87fcc889b63ce33265869ca6d00d6d34e4) for the first two major failures
+in the sorted list https://gist.github.com/mattip/9b39ded038d3c3f4a344bcb03d675b3b. I also found the cause for the uncaught exception, ``np.sort()`` fails to check ``PyErr_Occurred()`` properly
+and PyPy is more pedantic about not letting that slip through. Pandas is testing refcount semantics, that is another 25 or so failures, so there are about 100 true failures left, about half
+are ``MemoryError``, where we seem to be leaking or the gc is not aware of allocations. A major contributor seems to be things like ``a = np.array(range(5000))`` where ``a=np.arange(5000)`` does
+not seem to "leak".
+
 ## July 7, 2017 ##
+------------------
 
 Using a PyPy2 from the cpyext-add_newdocs branch, and NumPy from the refactor-updateifcopy branch,
 I now have only a single NumPy failure, which for me also fails on CPython. Pandas tests (using the xdist run as in the May 12 report below) completes, I now get
