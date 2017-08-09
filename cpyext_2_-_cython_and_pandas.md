@@ -2,6 +2,11 @@ In which we document cpyext compatibility progress, this time with cython and pa
 
 [TOC]
 
+## Aug 9, 2017
+--------------
+
+It turns out that the ``MemoryError`` had nothing to do with memory, and was due to a missing check in calling unbound descriptor methods with no arguments, specifically ``np.int32.__aray__()``. This now properly raises a ``TypeError("descriptor '%s' of '%s' object needs an argument" % ...)``. After fixing another annoying incompatibility in ``PyObject_RichCompareBool(obj, obj, Py_EQ)`` where obj is ``nan``, we are now down to ``81 failed, 9565 passed, 1980 skipped, 11 xfailed, 2 error``. Here is the latest [sorted list of failures](https://gist.github.com/mattip/b301f2758b1ca78a14ffc2ab268e8021). 
+ 
 ## July 12, 2017
 ----------------
 
