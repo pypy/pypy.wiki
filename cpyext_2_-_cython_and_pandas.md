@@ -2,6 +2,13 @@ In which we document cpyext compatibility progress, this time with cython and pa
 
 [TOC]
 
+## Aug 28, 2017
+---------------
+
+After a few fixes to PyPy, Cython, and Pandas, with some pending tweaks to pandas, there are 15 tests that still fail. https://gist.github.com/mattip/f587cabc83d24236dff54d4831048941 Some of the issues are understandable: different error messages in exceptions or locked resources, but there are still some deeper issues with buffers and exceptions that are not raised.
+
+There is also an incompatibility with the use of ``gc.collect()`` to break weakref cycles. ``NDFrame._check_setitem_copy`` uses this method to check that it is safe to modify data, and the check fails to break the cycles on PyPy.
+
 ## Aug 9, 2017
 --------------
 
