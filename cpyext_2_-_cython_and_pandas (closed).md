@@ -2,6 +2,10 @@ In which we document cpyext compatibility progress, this time with cython and pa
 
 [TOC]
 
+## Jan 1, 2018
+
+Coming back to this, I see I never updated for "success". cython and Pandas now just work with PyPy.
+
 ## Aug 28, 2017
 ---------------
 
