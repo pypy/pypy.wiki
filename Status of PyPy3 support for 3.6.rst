@@ -42,7 +42,6 @@ Harder
 * test_subclassinit
 * test_super: __class__, __classcell__ etc.
 * test_thread, test_threading?? : weakref mess
-* test_types
 * test_typing?
 * test_unpack
 * test_zlib
