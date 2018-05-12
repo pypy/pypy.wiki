@@ -39,8 +39,6 @@ Harder
 * test_os
 * test_pickle, test_pickletools
 * test_socket
-* test_subclassinit
-* test_super: __class__, __classcell__ etc.
 * test_thread, test_threading?? : weakref mess
 * test_typing?
 * test_unpack
