@@ -1,17 +1,21 @@
 3.6 test failures
 ==================
 
+Classification of test files
++++++++++++++++++++++++++++++
+
 Simple
 ------
 
-* test_builtin
+* test_bytes (need to skip tests that rely on ctypes.pythonapi)
 * test_codecs
 * test_compile (DeprecationWarning, dont_merge_constants)
 * test_complex
-* test_csv?
+* test_dict_version (should probably just be skipped, works very differently in pypy)
+* test_exceptions (error message)
 * test_float
-* test_inspect?
-* test_int, test_long
+* test_fstring
+* test_int (a corner case of underscore-support)
 * test_platform (tests need fixing)
 * test_posix
 * test_richcmp (exception msgs)
@@ -23,7 +27,6 @@ Simple
 Segfaults
 ---------
 
-* test_grammar
 * test_opcodes 
 
 
@@ -33,7 +36,6 @@ Harder
 
 * test_asyncgen
 * test_compile (PathLike)
-* test_compileall
 * test_descr
 * test_modulefinder
 * test_os
@@ -45,7 +47,49 @@ Harder
 * test_zlib
 * test_asyncio
 
+
+Unclear
+--------
+
+* test_capi
+* test_cmd_line
+* test_cmd_line_script
+* test_ctypes
+* text_extcall
+* test_grammar
+* test_idle (a strange importing problem)
+
 Tasks
------
+++++++++++
 
 * TypeError: 'PosixPath' does not support the buffer interface
+
+  * test_compileall
+  * test_lzma
+
+* support for underscores in float constants ``100_000_000.5``
+
+  * test_complex
+  * test_decimal
+  * test_float
+
+
+* support for ``format(100000, "_")``
+
+  * test_long
+
+
+* various pickling problems
+
+  * test_csv
+  * test_descr
+  * test_pickle
+  * test_pickletools
+
+
+* wordcode support
+
+  * test_dis
+  * test_modulefinder
+  * test_opcodes
+  * test_peepholer
