@@ -1,63 +1,7 @@
 3.6 test failures
 ==================
 
-Classification of test files
-+++++++++++++++++++++++++++++
-
-Simple
-------
-
-* test_bytes (need to skip tests that rely on ctypes.pythonapi)
-* test_codecs
-* test_compile (DeprecationWarning, dont_merge_constants)
-* test_complex
-* test_dict_version (should probably just be skipped, works very differently in pypy)
-* test_exceptions (error message)
-* test_float
-* test_fstring
-* test_int (a corner case of underscore-support)
-* test_platform (tests need fixing)
-* test_posix
-* test_richcmp (exception msgs)
-* test_string_literals
-* test_unpack_ex
-* test_zipimport
-* test_warnings (bad test)
-
-Segfaults
----------
-
-* test_opcodes 
-
-
-
-Harder
-------
-
-* test_asyncgen
-* test_compile (PathLike)
-* test_descr
-* test_modulefinder
-* test_os
-* test_pickle, test_pickletools
-* test_socket
-* test_thread, test_threading?? : weakref mess
-* test_typing?
-* test_unpack
-* test_zlib
-* test_asyncio
-
-
-Unclear
---------
-
-* test_capi
-* test_cmd_line
-* test_cmd_line_script
-* test_ctypes
-* text_extcall
-* test_grammar
-* test_idle (a strange importing problem)
+List of test failures: http://buildbot.pypy.org/summary?builder=pypy-c-app-level-linux-x86-64&branch=py3.6
 
 Tasks
 ++++++++++
@@ -66,6 +10,7 @@ Tasks
 
   * test_compileall
   * test_lzma
+  * test_subprocess
 
 * support for underscores in float constants ``100_000_000.5``
 
@@ -93,3 +38,69 @@ Tasks
   * test_modulefinder
   * test_opcodes
   * test_peepholer
+
+
+
+Classification of test files
++++++++++++++++++++++++++++++
+
+Simple
+------
+
+* test_bytes (need to skip tests that rely on ctypes.pythonapi)
+* test_codecs
+* test_compile (DeprecationWarning, dont_merge_constants)
+* test_complex
+* test_dict_version (should probably just be skipped, works very differently in pypy)
+* test_exceptions (error message)
+* test_float
+* test_fstring
+* test_int (a corner case of underscore-support)
+* test_platform (tests need fixing)
+* test_posix (wrong error message, DeprecationWarning missing)
+* test_richcmp (exception msgs)
+* test_string_literals
+* test_unpack_ex (wrong error messages?)
+* test_zipimport (missing DeprecationWarning)
+* test_utf8source (wrong error mesagge?)
+* test_warnings (bad test)
+
+
+
+
+Harder
+------
+
+* test_asyncgen
+* test_compile (PathLike)
+* test_descr
+* test_modulefinder
+* test_os
+* test_pickle, test_pickletools
+* test_socket
+* test_thread, test_threading?? : weakref mess
+* test_unpack
+* test_zlib
+* test_asyncio
+* test_unpack (need to support ``() = ()``)
+
+
+Unclear
+--------
+
+* test_capi
+* test_cmd_line
+* test_cmd_line_script
+* test_ctypes
+* text_extcall
+* test_grammar
+* test_idle (a strange importing problem)
+* test_re
+* test_readline
+* test_regrtest
+* test_sqlite
+* test_string_literals
+* test_time
+* test_timeit
+* test_traceback
+* test_typing
