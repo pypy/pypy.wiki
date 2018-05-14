@@ -82,7 +82,6 @@ Harder
 * test_unpack
 * test_zlib
 * test_asyncio
-* test_unpack (need to support ``() = ()``)
 
 
 Unclear
