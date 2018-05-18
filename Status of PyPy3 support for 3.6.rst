@@ -40,6 +40,13 @@ Tasks
   * test_peepholer
 
 
+* other bytecode changes that we may or may not want to implement:
+
+  * implement modified MAKE_FUNCTION, delete MAKE_CLOSURE
+  * BUILD_CONST_KEY_MAP
+  * various changes to call bytecodes
+
+
 
 Classification of test files
 +++++++++++++++++++++++++++++
