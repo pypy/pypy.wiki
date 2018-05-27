@@ -13,13 +13,6 @@ Tasks
   * test_lzma
   * test_subprocess
 
-* support for underscores in float constants ``100_000_000.5``
-
-  * test_complex
-  * test_decimal
-  * test_float
-
-
 * support for ``format(100000, "_")``
 
   * test_long
@@ -58,11 +51,11 @@ Simple
 * test_bytes (need to skip tests that rely on ctypes.pythonapi)
 * test_codecs
 * test_compile (DeprecationWarning, dont_merge_constants)
-* test_complex
+* test_complex (error message)
 * test_dict_version (should probably just be skipped, works very differently in pypy)
 * test_exceptions (error message)
-* test_float
-* test_fstring
+* test_float (missing DeprecationWarning)
+* test_fstring (error messages)
 * test_int (a corner case of underscore-support)
 * test_platform (tests need fixing)
 * test_posix (wrong error message, DeprecationWarning missing)
@@ -99,6 +92,7 @@ Unclear
 * test_cmd_line
 * test_cmd_line_script
 * test_ctypes
+* test_decimal
 * text_extcall
 * test_grammar
 * test_idle (a strange importing problem)
