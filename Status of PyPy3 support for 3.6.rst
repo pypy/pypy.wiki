@@ -52,7 +52,6 @@ Simple
 * test_codecs
 * test_compile (DeprecationWarning, dont_merge_constants)
 * test_complex (error message)
-* test_dict_version (should probably just be skipped, works very differently in pypy)
 * test_exceptions (error message)
 * test_float (missing DeprecationWarning)
 * test_fstring (error messages)
