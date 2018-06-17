@@ -3,8 +3,8 @@
 
 List of test failures: http://buildbot.pypy.org/summary?builder=pypy-c-app-level-linux-x86-64&branch=py3.6
 
-Tasks
-++++++++++
+Larger Coherent Tasks
++++++++++++++++++++++++
 
 * TypeError: 'PosixPath' does not support the buffer interface
 
@@ -12,10 +12,6 @@ Tasks
   * test_compileall
   * test_lzma
   * test_subprocess
-
-* support for ``format(100000, "_")``
-
-  * test_long
 
 
 * various pickling problems
@@ -26,19 +22,12 @@ Tasks
   * test_pickletools
 
 
-* wordcode support
+* wordcode support (work happening on branch ``py3.6-wordcode``, mergable in theory)
 
   * test_dis
   * test_modulefinder
   * test_opcodes
   * test_peepholer
-
-
-* other bytecode changes that we may or may not want to implement:
-
-  * implement modified MAKE_FUNCTION, delete MAKE_CLOSURE
-  * BUILD_CONST_KEY_MAP
-  * various changes to call bytecodes
 
 
 
