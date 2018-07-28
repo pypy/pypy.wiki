@@ -19,3 +19,5 @@
 * [[Adventures in cpyext compatibility (ended)|Adventures in cpyext compatibility]] a sort of blog about progress with numpy and cpyext, up to Oct 2016 and the release of PyPy2.7-v5.6
 
 * [[cpyext_2_-_cython and pandas|cpyext 2 - cython and pandas]] Continuing the cpyext adventure with cython
+
+* [[Status of PyPy3 support for 3.6]]
