@@ -43,7 +43,6 @@ Simple
 * test_complex (error message)
 * test_exceptions (error message)
 * test_float (missing DeprecationWarning)
-* test_fstring (error messages)
 * test_int (a corner case of underscore-support)
 * test_platform (tests need fixing)
 * test_posix (wrong error message, DeprecationWarning missing)
