@@ -30,6 +30,11 @@ Larger Coherent Tasks
   * test_peepholer
 
 
+* test_capi: various files need updating to match CPython
+
+  * e.g. getargs.c
+
+
 
 Classification of test files
 +++++++++++++++++++++++++++++
@@ -75,7 +80,6 @@ Harder
 Unclear
 --------
 
-* test_capi
 * test_cmd_line
 * test_cmd_line_script
 * test_ctypes
