@@ -42,7 +42,6 @@ Classification of test files
 Simple
 ------
 
-* test_bytes (need to skip tests that rely on ctypes.pythonapi)
 * test_codecs (DeprecationWarning raised untranslated, not raised translated; additional lone surrogate error)
 * test_compile (DeprecationWarning, dont_merge_constants)
 * test_complex (error message)
