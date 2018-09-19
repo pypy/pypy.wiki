@@ -9,7 +9,7 @@ Larger Coherent Tasks
 * TypeError: 'PosixPath' does not support the buffer interface
 
   * The error message is misleading! what it really means is that some function needs to use os.fspath to turn a PosixPath into a bytes or str object
-  * test_compileall
+  * test_compile
   * test_lzma
   * test_subprocess
 
