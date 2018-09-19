@@ -1,7 +1,7 @@
 3.6 test failures
 ==================
 
-List of test failures: http://buildbot.pypy.org/summary?builder=pypy-c-app-level-linux-x86-64&branch=py3.6
+List of test failures: http://buildbot.pypy.org/summary?builder=pypy-c-jit-linux-x86-64&branch=py3.6
 
 Larger Coherent Tasks
 +++++++++++++++++++++++
