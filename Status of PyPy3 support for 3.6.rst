@@ -22,7 +22,7 @@ Larger Coherent Tasks
   * test_pickletools
 
 
-* wordcode support (work happening on branch ``py3.6-wordcode``, mergable in theory)
+* wordcode support got merged, some cleanup to do
 
   * test_dis
   * test_modulefinder
