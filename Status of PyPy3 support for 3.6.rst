@@ -10,7 +10,6 @@ Larger Coherent Tasks
 
   * The error message is misleading! what it really means is that some function needs to use os.fspath to turn a PosixPath into a bytes or str object
   * test_compile
-  * test_lzma
   * test_subprocess
 
 
@@ -25,9 +24,6 @@ Larger Coherent Tasks
 * wordcode support got merged, some cleanup to do
 
   * test_dis
-  * test_modulefinder
-  * test_opcodes
-  * test_peepholer
 
 
 * test_capi: various files need updating to match CPython
@@ -42,17 +38,12 @@ Classification of test files
 Simple
 ------
 
-* test_codecs (DeprecationWarning raised untranslated, not raised translated; additional lone surrogate error)
 * test_compile (DeprecationWarning, dont_merge_constants)
-* test_complex (error message)
 * test_exceptions (error message)
-* test_float (missing DeprecationWarning)
-* test_int (a corner case of underscore-support)
 * test_platform (tests need fixing)
 * test_posix (wrong error message, DeprecationWarning missing)
 * test_richcmp (exception msgs)
 * test_string_literals
-* test_unpack_ex (wrong error messages?)
 * test_zipimport (missing DeprecationWarning)
 * test_utf8source (wrong error mesagge?)
 * test_warnings (bad test)
@@ -85,7 +76,6 @@ Unclear
 * test_decimal
 * text_extcall
 * test_grammar
-* test_idle (a strange importing problem)
 * test_re
 * test_readline
 * test_regrtest
