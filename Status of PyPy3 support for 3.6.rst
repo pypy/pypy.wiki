@@ -71,7 +71,6 @@ Unclear
 * test_ctypes
 * test_decimal
 * text_extcall
-* test_grammar
 * test_re
 * test_readline
 * test_regrtest
