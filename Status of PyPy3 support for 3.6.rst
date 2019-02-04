@@ -63,7 +63,6 @@ Harder
 * test_socket
 * test_thread, test_threading?? : weakref mess
 * test_unpack
-* test_zlib
 * test_asyncio
 
 
