@@ -13,10 +13,8 @@ Larger Coherent Tasks
   * test_subprocess
 
 
-* various pickling problems
-
+* pickling failures due to object.__new__ not having a valid qualname
   * test_csv
-  * test_descr
   * test_pickle
   * test_pickletools
 
