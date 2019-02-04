@@ -56,7 +56,6 @@ Harder
 
 * test_asyncgen
 * test_compile (PathLike)
-* test_descr
 * test_modulefinder
 * test_os
 * test_pickle, test_pickletools
