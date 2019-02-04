@@ -58,10 +58,8 @@ Harder
 * test_compile (PathLike)
 * test_modulefinder
 * test_os
-* test_pickle, test_pickletools
 * test_socket
 * test_thread, test_threading?? : weakref mess
-* test_unpack
 * test_asyncio
 
 
