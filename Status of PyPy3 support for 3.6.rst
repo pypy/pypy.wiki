@@ -14,6 +14,7 @@ Larger Coherent Tasks
 
 
 * pickling failures due to object.__new__ not having a valid qualname
+
   * test_csv
   * test_pickle
   * test_pickletools
