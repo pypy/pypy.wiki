@@ -13,13 +13,6 @@ Larger Coherent Tasks
   * test_subprocess
 
 
-* pickling failures due to object.__new__ not having a valid qualname
-
-  * test_csv
-  * test_pickle
-  * test_pickletools
-
-
 * wordcode support got merged, some cleanup to do
 
   * test_dis
@@ -55,6 +48,7 @@ Harder
 
 * test_asyncgen
 * test_compile (PathLike)
+* test_csv
 * test_modulefinder
 * test_os
 * test_socket
