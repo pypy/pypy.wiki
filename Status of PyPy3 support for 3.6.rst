@@ -48,7 +48,6 @@ Harder
 
 * test_asyncgen
 * test_compile (PathLike)
-* test_csv
 * test_modulefinder
 * test_os
 * test_socket
