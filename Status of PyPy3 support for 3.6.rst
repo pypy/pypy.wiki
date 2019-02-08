@@ -6,23 +6,13 @@ List of test failures: http://buildbot.pypy.org/summary?builder=pypy-c-jit-linux
 Larger Coherent Tasks
 +++++++++++++++++++++++
 
-* TypeError: 'PosixPath' does not support the buffer interface
-
-  * The error message is misleading! what it really means is that some function needs to use os.fspath to turn a PosixPath into a bytes or str object
-  * test_compile
-  * test_subprocess
-
-
 * wordcode support got merged, some cleanup to do
 
   * test_dis
 
-
 * test_capi: various files need updating to match CPython
 
   * e.g. getargs.c
-
-
 
 Classification of test files
 +++++++++++++++++++++++++++++
@@ -30,30 +20,24 @@ Classification of test files
 Simple
 ------
 
-* test_compile (DeprecationWarning, dont_merge_constants)
+* test_compile (dont_merge_constants)
 * test_exceptions (error message)
 * test_platform (tests need fixing)
-* test_posix (wrong error message, DeprecationWarning missing)
 * test_richcmp (exception msgs)
 * test_string_literals
 * test_zipimport (missing DeprecationWarning)
 * test_utf8source (wrong error mesagge?)
 * test_warnings (bad test)
 
-
-
-
 Harder
 ------
 
 * test_asyncgen
-* test_compile (PathLike)
 * test_modulefinder
-* test_os
+* test_os (test_exec*_with_bad_arglist)
 * test_socket
 * test_thread, test_threading?? : weakref mess
 * test_asyncio
-
 
 Unclear
 --------
