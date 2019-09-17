@@ -21,3 +21,5 @@
 * [[cpyext_2_-_cython and pandas|cpyext 2 - cython and pandas]] Continuing the cpyext adventure with cython
 
 * [[Status of PyPy3 support for 3.6]]
+
+* [[py3.7 status]]
