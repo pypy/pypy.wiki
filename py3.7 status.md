@@ -12,15 +12,14 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * fix `_testcapi` so that it compiles
 * add support for more than 255 args in functions
 * Many changes in `ssl`
+* PEP 563: Postponed Evaluation of Annotations
 
 
 ## Simple failures
 
-* test___future_   PEP 563
 * test_array  nan stuff
 * test_baseexception: fix repr [bpo-30399](https://bugs.python.org/issue30399)
 * test_binascii  [bpo-30103](https://bugs.python.org/issue30103)
-* test_bytes  [bpo-28927](https://bugs.python.org/issue28927), [bpo-32677](https://bugs.python.org/issue32677)
 * test_class   error msg
 * test_complex  Deprecation
 * test_ctypes: [bpo-36504](https://bugs.python.org/issue36504)
@@ -84,6 +83,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 
 ## Blocked by other stuff
 
+* test___future_   PEP 563
 * test_ast  parsing
 * test_asyncgen: syntax error
 * test_bdb  3.6
