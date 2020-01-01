@@ -6,7 +6,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 
 ## Larger tasks
 
-* `_contextvars`: PEP 567
 * changes in `tokenize` (investigate)
 * regex changes
 * fix `_testcapi` so that it compiles
