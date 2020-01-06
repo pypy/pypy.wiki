@@ -53,7 +53,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_concurrent_futures:  ??
 * test_coroutines: syntax, ??
 * test_decimal: import decimal??
-* test_defaultdict: 
 * test_descr: ?
 * test_format: ?
 * test_frozen: ?
@@ -89,7 +88,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_codeccallbacks  3.6
 * test_compile 256 args
 * test_compileall  _testcapi
-* test_contextlib: _contextvars
 * test_datetime: _testcapi
 * test_dbm_gnu: 3.6
 * test_dis: 3.6
