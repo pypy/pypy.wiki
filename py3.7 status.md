@@ -82,7 +82,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 ## Blocked by other stuff
 
 * test___future_   PEP 563
-* test_ast  parsing
 * test_asyncgen: syntax error
 * test_bdb  3.6
 * test_c_locale_coercion
@@ -90,16 +89,13 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_codeccallbacks  3.6
 * test_compile 256 args
 * test_compileall  _testcapi
-* test_context: _contextvars
 * test_contextlib: _contextvars
-* test_contextlib_async: _contextvars
 * test_datetime: _testcapi
 * test_dbm_gnu: 3.6
 * test_dis: 3.6
 * test_extcall: 
 * test_float: _testcapi, kwarg
 * test_flufl: 3.6
-* test_future: annotations
 * test_httplib: ssl
 * test_imaplib: ssl
 * test_inspect: _testcapi
