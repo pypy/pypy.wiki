@@ -11,7 +11,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * fix `_testcapi` so that it compiles
 * add support for more than 255 args in functions
 * Many changes in `ssl`
-* PEP 563: Postponed Evaluation of Annotations
 
 
 ## Simple failures
