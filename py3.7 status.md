@@ -105,14 +105,12 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_poplib: ssl
 * test_posix: fork, 3.6
 * test_py_compile: PEP552
-* test_pyclbr: tokenize changes
 * test_pydoc: tokenize changes
 * test_random: fork
 * test_re: re change
 * test_ssl: added attributes, etc.
 * test_string_literals: 3.6
 * test_struct: error msg
-* test_sundry: tokenize
 * test_support
 * test_syntax: 256 args, fix tests
 * test_sys: sys flags, 
@@ -120,7 +118,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_threaded_import: 3.6
 * test_time: PEP564
 * test_tokenize: tokenize
-* test_trace: tokenize
 * test_tuple: kwarg
 * test_unittest: _testcapi
 * test_urllib: ssl
