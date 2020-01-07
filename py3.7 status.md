@@ -6,7 +6,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 
 ## Larger tasks
 
-* changes in `tokenize` (investigate)
 * regex changes
 * fix `_testcapi` so that it compiles
 * add support for more than 255 args in functions
@@ -105,7 +104,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_poplib: ssl
 * test_posix: fork, 3.6
 * test_py_compile: PEP552
-* test_pydoc: tokenize changes
 * test_random: fork
 * test_re: re change
 * test_ssl: added attributes, etc.
@@ -117,7 +115,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_sys_settrace: _contextvars
 * test_threaded_import: 3.6
 * test_time: PEP564
-* test_tokenize: tokenize
 * test_tuple: kwarg
 * test_unittest: _testcapi
 * test_urllib: ssl
