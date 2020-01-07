@@ -15,10 +15,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 ## Simple failures
 
 * test_array  nan stuff
-* test_baseexception: fix repr [bpo-30399](https://bugs.python.org/issue30399)
 * test_binascii  [bpo-30103](https://bugs.python.org/issue30103)
-* test_class   error msg
-* test_complex  Deprecation
 * test_ctypes: [bpo-36504](https://bugs.python.org/issue36504)
 * test_dataclasses: error msg, ?
 * test_frame: frame repr
