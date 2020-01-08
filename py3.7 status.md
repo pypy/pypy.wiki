@@ -52,14 +52,12 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_frozen: ?
 * test_fstring: ?
 * test_idle: ?
-* test_queue: impl detail?
 * test_readline: ?
 * test_regrtest: ?
 * test_runpy: marshal
 * test_shutil: ?
 * test_doctest: ?
 * test_exceptions: ?, error msg
-* test_string: ?
 * test_subprocess: ?
 * test_mmap: segfault?!?
 * test_multiprocessing_main_hand: marshal, ??
@@ -102,6 +100,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_random: fork
 * test_re: re change
 * test_ssl: added attributes, etc.
+* test_string: regular expressions
 * test_string_literals: 3.6
 * test_struct: error msg
 * test_support
