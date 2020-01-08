@@ -22,9 +22,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_generators: PEP 479 [bpo-32670](https://bugs.python.org/issue32670)
 * test_grammar: [bpo-10544](https://bugs.python.org/issue10544)
 * test_hmac: hmac.digest() [bpo-32433](https://bugs.python.org/issue32433)
-* test_itertools: [bpo-30537](https://bugs.python.org/issue30537)
 * test_math: implement `math.remainder()`
-* test_funcattrs: bad test?
 * test_imp: _imp.source_hash() PEP552
 * test_io: API changes
 * test_long: large shifts
