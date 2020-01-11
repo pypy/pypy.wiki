@@ -40,6 +40,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 
 ## To investigate
 
+* test_asyncio:
 * test_cmd_line
 * test_cmd_line_script
 * test_codecs
@@ -71,8 +72,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_zipimport_support: ?
 
 ## Blocked by other stuff
-
-* test___future_   PEP 563
 * test_asyncgen: syntax error
 * test_bdb  3.6
 * test_c_locale_coercion
@@ -93,7 +92,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_keywordonlyarg: 256 args
 * test_list: kwarg
 * test_logging: fork
-* test_pdb: _contextvars
 * test_poplib: ssl
 * test_posix: fork, 3.6
 * test_py_compile: PEP552
@@ -114,6 +112,5 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_urllib: ssl
 * test_utf8_mode: ?
 * test_xmlrpc: ssl
-* test_asyncio: _contextvars
 * test_import: _testcapi
 * test_importlib: _testcapi
