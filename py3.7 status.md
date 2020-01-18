@@ -7,7 +7,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 ## Larger tasks
 
 * regex changes
-* fix `_testcapi` so that it compiles
 * Many changes in `ssl`
 
 
@@ -17,7 +16,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_binascii  [bpo-30103](https://bugs.python.org/issue30103)
 * test_ctypes: [bpo-36504](https://bugs.python.org/issue36504)
 * test_dataclasses: error msg, ?
-* test_frame: frame repr
+* test_float: kwarg
 * test_generators: PEP 479 [bpo-32670](https://bugs.python.org/issue32670)
 * test_grammar: [bpo-10544](https://bugs.python.org/issue10544)
 * test_hmac: hmac.digest() [bpo-32433](https://bugs.python.org/issue32433)
@@ -44,14 +43,18 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_cmd_line_script
 * test_codecs
 * test_collections: ?
+* test_compileall: ?
 * test_concurrent_futures:  ??
 * test_coroutines: syntax, ??
+* test_datetime: ?
 * test_decimal: import decimal??
 * test_descr: ?
 * test_format: ?
 * test_frozen: ?
 * test_fstring: ?
 * test_idle: ?
+* test_import: ?
+* test_importlib: ?
 * test_readline: ?
 * test_regrtest: ?
 * test_runpy: marshal
@@ -62,6 +65,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_mmap: segfault?!?
 * test_multiprocessing_main_hand: marshal, ??
 * test_sysconfig_pypy: fix test??
+* test_sys_settrace: 3.6, f_trace_lines missing
 * test_timeit: ?
 * test_unicodedata: ?
 * test_urllib2_localnet: ?
@@ -76,16 +80,12 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_c_locale_coercion
 * test_capi
 * test_codeccallbacks  3.6
-* test_compileall  _testcapi
-* test_datetime: _testcapi
 * test_dbm_gnu: 3.6
 * test_dis: 3.6
 * test_extcall: 
-* test_float: _testcapi, kwarg
 * test_flufl: 3.6
 * test_httplib: ssl
 * test_imaplib: ssl
-* test_inspect: _testcapi
 * test_int: kwarg
 * test_list: kwarg
 * test_logging: fork
@@ -101,13 +101,9 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_support
 * test_syntax: fix tests
 * test_sys: sys flags, 
-* test_sys_settrace: _contextvars
 * test_threaded_import: 3.6
 * test_time: PEP564
 * test_tuple: kwarg
-* test_unittest: _testcapi
 * test_urllib: ssl
 * test_utf8_mode: ?
 * test_xmlrpc: ssl
-* test_import: _testcapi
-* test_importlib: _testcapi
