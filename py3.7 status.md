@@ -8,7 +8,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 
 * regex changes
 * fix `_testcapi` so that it compiles
-* add support for more than 255 args in functions
 * Many changes in `ssl`
 
 
@@ -44,7 +43,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_cmd_line
 * test_cmd_line_script
 * test_codecs
-* test_collections: 256 args, ?
+* test_collections: ?
 * test_concurrent_futures:  ??
 * test_coroutines: syntax, ??
 * test_decimal: import decimal??
@@ -77,7 +76,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_c_locale_coercion
 * test_capi
 * test_codeccallbacks  3.6
-* test_compile 256 args
 * test_compileall  _testcapi
 * test_datetime: _testcapi
 * test_dbm_gnu: 3.6
@@ -89,7 +87,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_imaplib: ssl
 * test_inspect: _testcapi
 * test_int: kwarg
-* test_keywordonlyarg: 256 args
 * test_list: kwarg
 * test_logging: fork
 * test_poplib: ssl
@@ -102,7 +99,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_string_literals: 3.6
 * test_struct: error msg
 * test_support
-* test_syntax: 256 args, fix tests
+* test_syntax: fix tests
 * test_sys: sys flags, 
 * test_sys_settrace: _contextvars
 * test_threaded_import: 3.6
