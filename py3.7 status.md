@@ -8,7 +8,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 
 * regex changes
 * Many changes in `ssl`
-
+* test_asyncgen: syntax error: https://bugs.python.org/issue31708
 
 ## Simple failures
 
@@ -65,15 +65,12 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_sysconfig_pypy: fix test??
 * test_sys_settrace: 3.6, f_trace_lines missing
 * test_timeit: ?
-* test_unicodedata: ?
 * test_urllib2_localnet: ?
-* test_yield_from: -
 * test_zipfile: ?
 * test_zipimport: ?
 * test_zipimport_support: ?
 
 ## Blocked by other stuff
-* test_asyncgen: syntax error
 * test_bdb  3.6
 * test_c_locale_coercion
 * test_capi
