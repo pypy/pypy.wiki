@@ -18,14 +18,12 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_dataclasses: error msg, ?
 * test_float: kwarg
 * test_generators: PEP 479 [bpo-32670](https://bugs.python.org/issue32670)
-* test_grammar: [bpo-10544](https://bugs.python.org/issue10544)
 * test_hmac: hmac.digest() [bpo-32433](https://bugs.python.org/issue32433)
 * test_math: implement `math.remainder()`
 * test_imp: _imp.source_hash() PEP552
 * test_io: API changes
 * test_long: large shifts
 * test_memoryio: read1
-* test_raise: TraceBackType [bpo-30579](https://bugs.python.org/issue30579)
 * test_socket: [bpo-32373](https://bugs.python.org/issue32373), [bpo-32454](https://bugs.python.org/issue32454), [bpo-26273](https://bugs.python.org/issue26273), [bpo-29728](https://bugs.python.org/issue29728), [bpo-27584](https://bugs.python.org/issue27584), [bpo-28134](https://bugs.python.org/issue28134)
 * test_sqlite: [bpo-27645](https://bugs.python.org/issue27645), [bpo-31843](https://bugs.python.org/issue31843), 3.6
 * test_uu: binascii [bpo-30103](https://bugs.python.org/issue30103)
