@@ -8,7 +8,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 
 * regex changes
 * Many changes in `ssl`
-* test_asyncgen: syntax error: https://bugs.python.org/issue31708
 
 ## Simple failures
 
