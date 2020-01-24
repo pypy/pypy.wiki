@@ -8,6 +8,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 
 * regex changes
 * Many changes in `ssl`
+* test_asyncio: coroutine origin trackingh ttps://bugs.python.org/issue32591
 
 ## Simple failures
 
@@ -35,7 +36,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 
 ## To investigate
 
-* test_asyncio:
 * test_cmd_line
 * test_cmd_line_script
 * test_codecs
@@ -58,6 +58,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_shutil: ?
 * test_doctest: ?
 * test_exceptions: ?, error msg
+* test_extcall: error messages
 * test_subprocess: ?
 * test_mmap: segfault?!?
 * test_multiprocessing_main_hand: marshal, ??
@@ -76,17 +77,13 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_codeccallbacks  3.6
 * test_dbm_gnu: 3.6
 * test_dis: 3.6
-* test_extcall: 
-* test_flufl: 3.6
 * test_httplib: ssl
 * test_imaplib: ssl
 * test_int: kwarg
 * test_list: kwarg
-* test_logging: fork
 * test_poplib: ssl
-* test_posix: fork, 3.6
+* test_posix: 3.6
 * test_py_compile: PEP552
-* test_random: fork
 * test_re: re change
 * test_ssl: added attributes, etc.
 * test_string: regular expressions
