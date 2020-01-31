@@ -8,7 +8,9 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 
 * regex changes
 * Many changes in `ssl`
-* test_asyncio: coroutine origin trackingh ttps://bugs.python.org/issue32591
+* test_asyncio: coroutine origin tracking https://bugs.python.org/issue32591
+* test_shutil: scandir does not support using file descriptors
+* PEP552: deterministic PYCs
 
 ## Simple failures
 
@@ -39,14 +41,12 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_cmd_line
 * test_cmd_line_script
 * test_codecs
-* test_collections: ?
 * test_compileall: ?
 * test_concurrent_futures:  ??
 * test_coroutines: syntax, ??
 * test_datetime: ?
 * test_decimal: import decimal??
-* test_descr: ?
-* test_format: ?
+* test_descr: argument names, ?
 * test_frozen: ?
 * test_fstring: ?
 * test_idle: ?
@@ -55,12 +55,10 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_readline: ?
 * test_regrtest: ?
 * test_runpy: marshal
-* test_shutil: ?
 * test_doctest: ?
 * test_exceptions: ?, error msg
 * test_extcall: error messages
 * test_subprocess: ?
-* test_mmap: segfault?!?
 * test_multiprocessing_main_hand: marshal, ??
 * test_sysconfig_pypy: fix test??
 * test_sys_settrace: 3.6, f_trace_lines missing
