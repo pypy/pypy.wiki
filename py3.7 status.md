@@ -56,10 +56,9 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_subprocess: ?
 * test_multiprocessing_main_hand: marshal, ??
 * test_sysconfig_pypy: fix test??
-* test_sys_settrace: 3.6, f_trace_lines missing
+* test_sys_settrace: 3.6
 * test_timeit: ?
 * test_urllib2_localnet: ?
-* test_zipfile: ?
 * test_zipimport: ?
 * test_zipimport_support: ?
 
