@@ -17,7 +17,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_binascii  error messages
 * test_dataclasses: error msg, ?
 * test_float: kwarg
-* test_hmac: hmac.digest() [bpo-32433](https://bugs.python.org/issue32433)
 * test_math: implement `math.remainder()`
 * test_imp: _imp.source_hash() PEP552
 * test_io: API changes
