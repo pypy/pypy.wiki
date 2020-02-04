@@ -74,14 +74,13 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_int: kwarg
 * test_list: kwarg
 * test_poplib: ssl
-* test_posix: 3.6
 * test_py_compile: PEP552
 * test_re: re change
 * test_ssl: added attributes, etc.
 * test_string: regular expressions
 * test_string_literals: 3.6
 * test_struct: error msg
-* test_support
+* test_support: dev mode
 * test_syntax: fix tests
 * test_sys: sys flags, 
 * test_threaded_import: 3.6
