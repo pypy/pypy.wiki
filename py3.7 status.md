@@ -11,6 +11,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_asyncio: coroutine origin tracking https://bugs.python.org/issue32591
 * test_shutil: scandir does not support using file descriptors
 * PEP552: deterministic PYCs
+* test_exceptions: https://github.com/python/cpython/commit/ae3087c6382
 
 ## Simple failures
 
@@ -50,7 +51,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_regrtest: ?
 * test_runpy: marshal
 * test_doctest: ?
-* test_exceptions: ?, error msg
 * test_extcall: error messages
 * test_subprocess: ?
 * test_multiprocessing_main_hand: marshal, ??
@@ -81,9 +81,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_struct: error msg
 * test_support: dev mode
 * test_syntax: fix tests
-* test_sys: sys flags, 
 * test_threaded_import: 3.6
-* test_time: PEP564
 * test_tuple: kwarg
 * test_urllib: ssl
 * test_utf8_mode: ?
