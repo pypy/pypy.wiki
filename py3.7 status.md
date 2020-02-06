@@ -12,6 +12,8 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_shutil: scandir does not support using file descriptors
 * PEP552: deterministic PYCs
 * test_exceptions: https://github.com/python/cpython/commit/ae3087c6382
+* test_subprocess: signals aren't properly restored in subprocesses, restore_signals is ignored
+
 
 ## Simple failures
 
@@ -52,7 +54,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_runpy: marshal
 * test_doctest: ?
 * test_extcall: error messages
-* test_subprocess: ?
 * test_multiprocessing_main_hand: marshal, ??
 * test_sysconfig_pypy: fix test??
 * test_sys_settrace: 3.6
