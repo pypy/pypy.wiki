@@ -18,19 +18,14 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 ## Simple failures
 
 * test_binascii  error messages
-* test_dataclasses: error msg, ?
 * test_float: kwarg
-* test_math: implement `math.remainder()`
 * test_imp: _imp.source_hash() PEP552
 * test_io: API changes
 * test_memoryio: read1
 * test_socket: [bpo-32373](https://bugs.python.org/issue32373), [bpo-32454](https://bugs.python.org/issue32454), [bpo-26273](https://bugs.python.org/issue26273), [bpo-29728](https://bugs.python.org/issue29728), [bpo-27584](https://bugs.python.org/issue27584), [bpo-28134](https://bugs.python.org/issue28134)
 * test_sqlite: [bpo-27645](https://bugs.python.org/issue27645), [bpo-31843](https://bugs.python.org/issue31843), 3.6
-* test_uu: binascii [bpo-30103](https://bugs.python.org/issue30103)
-* test_json: error msg
-* test_unpack: error msg?
 * test_unpack_ex: error msg?
-* test_typing: fix test?
+* test_typing: class names
 * test_site: fix test
 
 ## To investigate
@@ -64,7 +59,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 
 ## Blocked by other stuff
 * test_bdb  3.6
-* test_c_locale_coercion
 * test_capi
 * test_codeccallbacks  3.6
 * test_dbm_gnu: 3.6
