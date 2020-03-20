@@ -68,7 +68,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_int: kwarg
 * test_list: kwarg
 * test_poplib: ssl
-* test_py_compile: PEP552
 * test_re: re change
 * test_ssl: added attributes, etc.
 * test_string: regular expressions
