@@ -23,7 +23,6 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_io: API changes
 * test_memoryio: read1
 * test_socket: [bpo-27584](https://bugs.python.org/issue27584)
-* test_sqlite: [bpo-27645](https://bugs.python.org/issue27645), [bpo-31843](https://bugs.python.org/issue31843), 3.6
 * test_unpack_ex: error msg?
 * test_typing: class names
 * test_site: fix test
