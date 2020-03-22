@@ -32,11 +32,9 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_cmd_line
 * test_cmd_line_script
 * test_codecs
-* test_compileall: ?
 * test_concurrent_futures:  ??
-* test_coroutines: syntax, ??
+* test_coroutines: error messages
 * test_datetime: ?
-* test_decimal: import decimal??
 * test_descr: argument names, ?
 * test_frozen: ?
 * test_fstring: ?
