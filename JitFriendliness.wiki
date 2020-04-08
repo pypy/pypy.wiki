@@ -1,4 +1,4 @@
-The information below is relevant as of 2020, with PyPy 7.3.0.
+The information below is relevant as of 2020, with PyPy 7.3.0. More information can be found on the [[https://www.pypy.org/performance.html|performance page]]
 
 The just in time compiler in PyPy is a complicated piece of software. It can run some programs very fast, while others it can't yet or it'll never be able to. This is a non-exhaustive list of good and bad practices when writing code targeting PyPy, so it'll run fast.
 
