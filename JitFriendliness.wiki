@@ -1,3 +1,5 @@
+The information below is relevant as of 2020, with PyPy 7.3.0.
+
 The just in time compiler in PyPy is a complicated piece of software. It can run some programs very fast, while others it can't yet or it'll never be able to. This is a non-exhaustive list of good and bad practices when writing code targeting PyPy, so it'll run fast.
 
 === General notes ===
@@ -32,13 +34,11 @@ One unobvious usecase where this is used is the logging module. Don't use loggin
 
 === Generators ===
 
-As of now (Feb 2011) generators are usually slower than corresponding code not using generators. Same goes for generator expressions. For most cases using list comprehension is faster.
+As of now (Apr 2020) generators are usually slower than corresponding code not using generators. Same goes for generator expressions. For most cases using list comprehension is faster.
 
 === String joining ===
 
-As of now (Feb 2011) using {{{cStringIO}}} is faster than {{{''.join(list)}}}. This should be fixed at some point.
-
-As of Nov 2012, the above no longer seems to be true, at least joining a list that is already created (tested with PyPy 2.0 beta 1).  However, if you are creating a list on-the-fly (for-loop that appends to a list, then join everything at the end), then cStringIO is still faster in PyPy.
+If you are creating a list on-the-fly (for-loop that appends to a list, then join everything at the end), then creating a {{{cStringIO}}} object and appending to it is faster than {{{str.join}}} in PyPy.
 
 === Tracing ===
 
