@@ -7,7 +7,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 ## Larger tasks
 
 * regex changes
-* register callbacks when connecting in `_ssl`
+* callback not registered when connecting in `_ssl` sni mode
 * test_asyncio: coroutine origin tracking https://bugs.python.org/issue32591
 * test_shutil: scandir does not support using file descriptors
 * PEP552: deterministic PYCs
@@ -46,6 +46,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_runpy: marshal
 * test_doctest: ?
 * test_extcall: error messages
+* test_imaplib: error messages
 * test_multiprocessing_main_hand: marshal, ??
 * test_sysconfig_pypy: fix test??
 * test_sys_settrace: 3.6
@@ -60,11 +61,8 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_codeccallbacks  3.6
 * test_dbm_gnu: 3.6
 * test_dis: 3.6
-* test_httplib: ssl
-* test_imaplib: ssl
 * test_int: kwarg
 * test_list: kwarg
-* test_poplib: ssl
 * test_re: re change
 * test_ssl: added attributes, etc.
 * test_string: regular expressions
@@ -74,6 +72,4 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 * test_syntax: fix tests
 * test_threaded_import: 3.6
 * test_tuple: kwarg
-* test_urllib: ssl
 * test_utf8_mode: ?
-* test_xmlrpc: ssl
