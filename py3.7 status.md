@@ -7,7 +7,7 @@ See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.htm
 ## Larger tasks
 
 * regex changes
-* Many changes in `ssl`
+* register callbacks when connecting in `_ssl`
 * test_asyncio: coroutine origin tracking https://bugs.python.org/issue32591
 * test_shutil: scandir does not support using file descriptors
 * PEP552: deterministic PYCs
