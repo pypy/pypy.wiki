@@ -8,13 +8,9 @@
 
 * [[TestSuiteFailures|Comments on the failures in PyPy test suite]]
 
-* [[https://bitbucket.org/pypy/compatibility/wiki/Home | PyPy Compatibility Wiki]]
-
 * [[how to run the jitviewer using a nightly build|how to run the jitviewer using a nightly build]]
 
 * [[CrypticErrorMessages|Cryptic RPython Error Messages]]
-
-* [[GSOC 2014|Ideas for Google Summer of Code 2014]]
 
 * [[Adventures in cpyext compatibility (ended)|Adventures in cpyext compatibility]] a sort of blog about progress with numpy and cpyext, up to Oct 2016 and the release of PyPy2.7-v5.6
 
@@ -23,3 +19,5 @@
 * [[Status of PyPy3 support for 3.6]]
 
 * [[py3.7 status]]
+
+* [[PyPy on windows in VS Code]]
