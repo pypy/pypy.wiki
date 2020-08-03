@@ -1,0 +1,69 @@
+# 3.7 test failures
+
+List of test failures: http://buildbot.pypy.org/summary?branch=py3.7
+
+See also [What’s New In Python 3.7](https://docs.python.org/3/whatsnew/3.7.html)
+
+## Larger tasks
+
+* regex changes
+* test_asyncio: coroutine origin tracking https://bugs.python.org/issue32591
+* PEP552: deterministic PYCs
+* test_exceptions: https://github.com/python/cpython/commit/ae3087c6382
+* test_subprocess: signals aren't properly restored in subprocesses, restore_signals is ignored
+
+
+## Simple failures
+
+* test_binascii  error messages
+* test_float: kwarg
+* test_imp: _imp.source_hash() PEP552
+* test_io: API changes
+* test_memoryio: read1
+* test_socket: [bpo-27584](https://bugs.python.org/issue27584)
+* test_unpack_ex: error msg?
+* test_typing: class names
+* test_site: fix test
+
+## To investigate
+
+* test_cmd_line
+* test_cmd_line_script
+* test_codecs
+* test_concurrent_futures:  ??
+* test_coroutines: error messages
+* test_datetime: ?
+* test_descr: argument names, ?
+* test_frozen: ?
+* test_idle: ?
+* test_import: ?
+* test_importlib: ?
+* test_readline: ?
+* test_regrtest: ?
+* test_runpy: marshal
+* test_extcall: error messages
+* test_imaplib: error messages
+* test_multiprocessing_main_hand: marshal, ??
+* test_sysconfig_pypy: fix test??
+* test_sys_settrace: 3.6
+* test_timeit: ?
+* test_urllib2_localnet: ?
+* test_zipimport: ?
+* test_zipimport_support: ?
+* test_ssl: failures are different
+
+## Blocked by other stuff
+* test_capi
+* test_dbm_gnu: 3.6
+* test_dis: 3.6
+* test_int: kwarg
+* test_list: kwarg
+* test_re: re change
+* test_string: regular expressions
+* test_string_literals: 3.6
+* test_struct: error msg
+* test_support: dev mode
+* test_syntax: fix tests
+* test_threaded_import: 3.6
+* test_tuple: kwarg
+* test_utf8_mode: ?
