@@ -21,3 +21,5 @@
 * [[py3.7 status]]
 
 * [[PyPy on windows in VS Code]]
+
+* [[Analysing lib python errors]]
