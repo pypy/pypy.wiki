@@ -23,3 +23,5 @@
 * [[PyPy on windows in VS Code]]
 
 * [[Analysing lib python errors]]
+
+* [[Python 3.8 status]]
