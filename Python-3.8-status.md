@@ -42,3 +42,19 @@ The missing attributes (by grepping for `AttributeError`) are
      16 AttributeError: module 'sys' has no attribute '_base_executable'
      18 AttributeError: module '_testcapi' has no attribute 'DecodeLocaleEx'
 ```
+
+
+# Some individual notes per test file
+
+## easy (eg error messages)
+
+* ``test_typing``
+* ``test_dictcomps``
+* ``test_mmap``
+* ``test_pyexpat``
+* ``test_struct``
+
+## harder
+
+* ``test_tuple``: tuple hashing works differently now, might make sense to follow CPython
+* ``test_unicode``, ``test_userstring``: ``.capitalize()`` bugs!
