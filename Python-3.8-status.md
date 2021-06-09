@@ -1,4 +1,53 @@
-# June 9 2021
+# Some individual notes per test file
+
+## easy (eg error messages)
+
+* ``test_typing``
+* ``test_dictcomps``
+* ``test_mmap``
+* ``test_pyexpat``
+* ``test_struct``
+
+## harder
+
+* ``test_tuple``: tuple hashing works differently now, might make sense to follow CPython
+* ``test_unicode``, ``test_userstring``: ``.capitalize()`` bugs!
+
+# June 9 2021 pm
+
+For a run of commit a6bb5c887004 we now have
+{'Ran': 11945, 'failures': 470, 'errors': 433, 'skipped': 1615}, with the top errors:
+```
+     16 AssertionError: "into" does not match "disabled at the moment!"
+     16 AssertionError: Process return code is 1
+     16 ValueError: _feature_version only accepts -1 for now
+     18 AssertionError: Time generator is not finished
+     19 AssertionError: RuntimeWarning not triggered
+     66 ValueError: disabled at the moment!
+     90 RuntimeError: There is no current event loop in thread 'MainThread'.
+    224 RuntimeError: no running event loop
+```
+
+and missing attributes
+```
+      1 AttributeError: 'Attribute' object has no attribute 'end_col_offset'
+      1 AttributeError: 'function' object has no attribute '__objclass__'
+      1 AttributeError: module 'asyncio.futures' has no attribute '_CFuture'
+      1 AttributeError: module 'signal' has no attribute 'raise_signal'
+      1 AttributeError: module '_testcapi' has no attribute 'bad_get'
+      1 AttributeError: 'NoneType' object has no attribute 'origin'
+      1 AttributeError: 'SSLContext' object has no attribute 'num_tickets'
+      1 AttributeError: unreadable attribute
+      2 AttributeError: cannot delete attribute
+      2 AttributeError: 'NoneType' object has no attribute '_cancelled'
+      3 AttributeError: 'super' object has no attribute '_msg_callback'
+      4 AttributeError: 'NoneType' object has no attribute 'exc_type'
+      8 AttributeError: 'memoryview' object has no attribute 'toreadonly'
+     15 AttributeError: 'arg' object has no attribute 'type_comment'
+```
+
+
+# June 9 2021 am
 
 Concentrating right now on the lib-python errors, and using the tips from [Analysing lib python errors](Analysing-lib-python-errors).
 
@@ -44,17 +93,3 @@ The missing attributes (by grepping for `AttributeError`) are
 ```
 
 
-# Some individual notes per test file
-
-## easy (eg error messages)
-
-* ``test_typing``
-* ``test_dictcomps``
-* ``test_mmap``
-* ``test_pyexpat``
-* ``test_struct``
-
-## harder
-
-* ``test_tuple``: tuple hashing works differently now, might make sense to follow CPython
-* ``test_unicode``, ``test_userstring``: ``.capitalize()`` bugs!
