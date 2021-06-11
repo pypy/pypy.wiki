@@ -12,6 +12,7 @@
 
 * ``test_tuple``: tuple hashing works differently now, might make sense to follow CPython
 * ``test_unicode``, ``test_userstring``: ``.capitalize()`` bugs!
+* ``test_marshal``: some interning silliness for old marshal versions, maybe we don't care?
 
 # June 9 2021 pm
 
@@ -91,5 +92,3 @@ The missing attributes (by grepping for `AttributeError`) are
      16 AttributeError: module 'sys' has no attribute '_base_executable'
      18 AttributeError: module '_testcapi' has no attribute 'DecodeLocaleEx'
 ```
-
-
