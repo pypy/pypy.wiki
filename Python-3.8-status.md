@@ -10,10 +10,7 @@
 
 ## harder
 
-* ``test_tuple``: tuple hashing works differently now, might make sense to follow CPython
-* ``test_unicode``, ``test_userstring``: ``.capitalize()`` bugs!
 * ``test_marshal``: some interning silliness for old marshal versions, maybe we don't care?
-* ``test_pickle``: there's a problem around picklebuffers/buffers in general: when we go from bytes->PickleBuffer->memoryview of said buffer, in CPython we get the original bytes object back, because `Py_buffer.obj` stores a reference to the underlying `PyObject*`. In PyPy, this is not the case. There's a test that checks that, which we can't pass. Maybe other buffer features are similarly affected.
 
 # June 16
 
