@@ -18,6 +18,10 @@
 * `test_frozen`: skip?
 * `test_generators`: TypeError vs AttributeError
 * `test_genexps`: msg
+* `test_mmap`: error message, a return value
+* `test_peepholer`: a missing peepholer case, should be straightforward
+* `test_positional_only_arg`: pypy has nicer messages, skip?
+* `test_import`: messages
 
 ## harder
 
@@ -43,6 +47,15 @@
 * `test_grammar`: messages, a warning, a missing syntax error
 * `test_imp`: frozen modules need a `__spec__`
 * `test_io`:  issues
+* `test_multiprocessing_fork`: timeout, fork problem?
+* `test_named_expressions`: this is #3358
+* `test_os`: some fork problem?
+* `test_syntax`: #3358
+* `test_thread`: message
+* `test_trace`: line number difference
+* `test_traceback`: line number difference
+* `test_zipimport_support`: same error as `test_pdb`?
+* `test_importlib`: segfault?
 
 ## unclear
 
@@ -53,21 +66,11 @@
 * `test_hashlib`
 * `test_idle`
 * `test_inspect`
-
-* `test_list`
-* `test_marshal`
-* `test_mmap`
 * `test_multibytecodec`
-* `test_multiprocessing_fork`
 * `test_multiprocessing_forkserver`
 * `test_multiprocessing_spawn`
-* `test_named_expressions`
-* `test_os`
 * `test_pdb`
-* `test_peepholer`
 * `test_poll`
-* `test_positional_only_arg`
-* `test_pyexpat`
 * `test_readline`
 * `test_regrtest`
 * `test_repl`
@@ -78,25 +81,19 @@
 * `test_ssl`
 * `test_struct`
 * `test_subprocess`
-* `test_syntax`
 * `test_sysconfig`
 * `test_tcl`
 * `test_tempfile`
-* `test_thread`
 * `test_threaded_import`
 * `test_timeit`
-* `test_trace`
-* `test_traceback`
+
 * `test_type_comments`
 * `test_typing`
 * `test_unittest`
 * `test_utf8_mode`
 * `test_venv`
-* `test_zipimport_support`
 * `test_zlib`
 * `test_asyncio`
-* `test_import`
-* `test_importlib`
 * `test_warnings`
 
 
