@@ -7,10 +7,100 @@
 * ``test_mmap``
 * ``test_pyexpat``
 * ``test_struct``
+* `test_cmd_line_script` (syntax error)
+* `test_code`: different flags, investigate and maybe adapt the test
+* `test_coroutines`
+* `test_ctypes`: the don't import atm, should be fixed as a first step
+* `test_dictcomps`
+* `test_eof`: should be skipped, I like pypy's more :wink:
+* `test_extcall`: msg (cpython's is nicer)
+* `test_file`: missing warning
+* `test_frozen`: skip?
+* `test_generators`: TypeError vs AttributeError
+* `test_genexps`: msg
 
 ## harder
 
 * ``test_marshal``: some interning silliness for old marshal versions, maybe we don't care?
+* passing a feature_version that is not -1 to ast.parse
+* ``test_asyncgen``: awaiting the same coroutine twice doesn't give an error
+* `test_audit`: various audit hook calls are missing
+* `test_bdb`: different trace events, some seem to come from structseq, those should be hidden maybe?
+* `test_builtin`: some top-level await problem
+* `test_call`: vectorcall problems
+* `test_capi`: buildvalue segfault?
+* `test_class`: error messages, some hashing problem?
+* `test_cmd_line`: various utf-8 problems?
+* `test_collections`: some weird problem when pickling namedtuples
+* `test_descr`: various smaller details
+* `test_dict`: reverse dict iterator pickling, mutation while deleting
+* `test_dis`: various differences, needs investigation whether they are a problem
+* `test_doctest`: some ast position maybe?
+* `test_exceptions`, error messages, positions, test_generator_doesnt_retain_old_exc2
+* `test_finalization`: segfault
+* `test_fstring`: positions, error messages
+* `test_future`: offsets are wrong?
+* `test_grammar`: messages, a warning, a missing syntax error
+* `test_imp`: frozen modules need a `__spec__`
+* `test_io`:  issues
+
+## unclear
+
+* `test_compileall`: weird OSErrors
+* `test_concurrent_futures`
+* `test_dbm_gnu`
+* `test_dbm_ndbm`
+* `test_hashlib`
+* `test_idle`
+* `test_inspect`
+
+* `test_list`
+* `test_marshal`
+* `test_mmap`
+* `test_multibytecodec`
+* `test_multiprocessing_fork`
+* `test_multiprocessing_forkserver`
+* `test_multiprocessing_spawn`
+* `test_named_expressions`
+* `test_os`
+* `test_pdb`
+* `test_peepholer`
+* `test_poll`
+* `test_positional_only_arg`
+* `test_pyexpat`
+* `test_readline`
+* `test_regrtest`
+* `test_repl`
+* `test_runpy`
+* `test_signal`
+* `test_socket`
+* `test_sqlite`
+* `test_ssl`
+* `test_struct`
+* `test_subprocess`
+* `test_syntax`
+* `test_sysconfig`
+* `test_tcl`
+* `test_tempfile`
+* `test_thread`
+* `test_threaded_import`
+* `test_timeit`
+* `test_trace`
+* `test_traceback`
+* `test_type_comments`
+* `test_typing`
+* `test_unittest`
+* `test_utf8_mode`
+* `test_venv`
+* `test_zipimport_support`
+* `test_zlib`
+* `test_asyncio`
+* `test_import`
+* `test_importlib`
+* `test_warnings`
+
+
+
 
 # June 16
 
