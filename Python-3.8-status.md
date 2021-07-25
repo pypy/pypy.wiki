@@ -16,7 +16,7 @@
 * `test_extcall`: msg (cpython's is nicer)
 * `test_file`: missing warning
 * `test_frozen`: skip?
-* `test_generators`: TypeError vs AttributeError
+* `test_generators`: TypeError vs AttributeError (isidentical: it seems like pypy is correct)
 * `test_genexps`: msg
 * `test_mmap`: error message, a return value
 * `test_peepholer`: a missing peepholer case, should be straightforward
