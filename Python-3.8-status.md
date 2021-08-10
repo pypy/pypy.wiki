@@ -35,7 +35,6 @@
 * `test_dis`: various differences, needs investigation whether they are a problem
 * `test_doctest`: some ast position maybe?
 * `test_exceptions`, error messages, positions, test_generator_doesnt_retain_old_exc2
-* `test_finalization`: segfault
 * `test_fstring`: positions, error messages
 * `test_future`: offsets are wrong?
 * `test_grammar`: messages, a warning, a missing syntax error
