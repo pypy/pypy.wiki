@@ -47,7 +47,6 @@
 * `test_thread`: message
 * `test_trace`: line number difference
 * `test_traceback`: line number difference
-* `test_zipimport_support`: same error as `test_pdb`?
 * `test_importlib`: segfault?
 
 ## unclear
@@ -62,7 +61,6 @@
 * `test_multibytecodec`
 * `test_multiprocessing_forkserver`
 * `test_multiprocessing_spawn`
-* `test_pdb`
 * `test_poll`
 * `test_readline`
 * `test_regrtest`
