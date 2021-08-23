@@ -2,14 +2,12 @@
 
 ## easy (eg error messages)
 
-* ``test_typing``
-* ``test_mmap``
 * ``test_pyexpat``
 * ``test_struct``
 * `test_cmd_line_script` (syntax error)
 * `test_code`: different flags, investigate and maybe adapt the test
 * `test_coroutines`
-* `test_ctypes`: the don't import atm, should be fixed as a first step
+* `test_ctypes`: they don't import atm, should be fixed as a first step
 * `test_eof`: should be skipped, I like pypy's more :wink:
 * `test_extcall`: msg (cpython's is nicer)
 * `test_file`: missing warning
@@ -26,8 +24,7 @@
 * `test_audit`: various audit hook calls are missing
 * `test_bdb`: different trace events, some seem to come from structseq, those should be hidden maybe?
 * `test_call`: vectorcall problems
-* `test_capi`: buildvalue segfault?
-* `test_class`: error messages, some hashing problem?
+* `test_capi`:
 * `test_cmd_line`: various utf-8 problems?
 * `test_collections`: some weird problem when pickling namedtuples
 * `test_descr`: various smaller details
@@ -53,8 +50,7 @@
 
 * `test_compileall`: weird OSErrors
 * `test_concurrent_futures`
-* `test_dbm_gnu`
-* `test_dbm_ndbm`
+* `test_dbm_gnu`, `test_dbm_ndbm` : same error
 * `test_hashlib`
 * `test_idle`
 * `test_inspect`
@@ -62,10 +58,10 @@
 * `test_multiprocessing_forkserver`
 * `test_multiprocessing_spawn`
 * `test_poll`
-* `test_readline`
+* `test_readline` : missing `set_auto_history`
 * `test_regrtest`
-* `test_repl`
-* `test_runpy`
+* `test_repl` 
+* `test_runpy` : missing KeyboardInterrupt
 * `test_signal`
 * `test_socket`
 * `test_sqlite`
@@ -73,7 +69,6 @@
 * `test_struct`
 * `test_subprocess`
 * `test_sysconfig`
-* `test_tcl`
 * `test_tempfile`
 * `test_threaded_import`
 * `test_timeit`
@@ -84,6 +79,38 @@
 * `test_zlib`
 * `test_asyncio`
 * `test_warnings`
+
+# Aug 23
+
+For a run of commit we now have
+{'Ran': 9102, 'failures': 227, 'errors': 40, 'skipped': 1483}
+```
+      3 AssertionError: "f\(\) got some positional-only arguments passed as keyword arguments: 'a'" does not match "f() got a positional-only argument passed as keyword argument: 'a'"
+      3 AssertionError: Items in the second set but not the first:
+      3 AssertionError: RuntimeError not raised
+      3 OverflowError: can't convert negative number to unsigned
+      3 SyntaxError: f-string: expecting '}'
+      3 SyntaxError: invalid syntax
+      3 TypeError: f() got a positional-only argument passed as keyword argument: 'a'
+      4 AssertionError: '0' != '1'
+      6 AssertionError
+      6 AssertionError: RuntimeWarning not triggered
+      6 RuntimeError: no running event loop
+      8 AssertionError: Process return code is 1
+     11 AssertionError: False is not true
+
+```
+
+and missing attributes
+```
+      1 AttributeError: cannot delete attribute
+      1 AttributeError: module 'asyncio.futures' has no attribute '_CFuture'
+      1 AttributeError: module '_testcapi' has no attribute 'bad_get'
+      1 AttributeError: 'NoneType' object has no attribute 'origin'
+      1 AttributeError: 'statvfs_result' object has no attribute 'f_fsid'
+      1 AttributeError: unreadable attribute
+      2 AttributeError: 'function' object has no attribute '__objclass__'
+```
 
 # July 29
 
