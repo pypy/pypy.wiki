@@ -7,7 +7,7 @@
 * `test_cmd_line_script` (syntax error)
 * `test_code`: different flags, investigate and maybe adapt the test
 * `test_coroutines`
-* `test_ctypes`: they don't import atm, should be fixed as a first step
+* `test_ctypes`: 
 * `test_eof`: should be skipped, I like pypy's more :wink:
 * `test_extcall`: msg (cpython's is nicer)
 * `test_file`: missing warning
@@ -16,6 +16,7 @@
 * `test_mmap`: error message, a return value
 * `test_peepholer`: a missing peepholer case, should be straightforward
 * `test_positional_only_arg`: pypy has nicer messages, skip?
+* `test_socket`
 
 ## harder
 
@@ -24,27 +25,25 @@
 * `test_audit`: various audit hook calls are missing
 * `test_bdb`: different trace events, some seem to come from structseq, those should be hidden maybe?
 * `test_call`: vectorcall problems
-* `test_capi`:
 * `test_cmd_line`: various utf-8 problems?
 * `test_collections`: some weird problem when pickling namedtuples
-* `test_descr`: various smaller details
+* `test_descr`: missing Carlo Verre hackcheck from CPython Objects/typeobject.c
 * `test_dict`: reverse dict iterator pickling, mutation while deleting
 * `test_dis`: various differences, needs investigation whether they are a problem
 * `test_doctest`: some ast position maybe?
 * `test_exceptions`, error messages, positions, test_generator_doesnt_retain_old_exc2
-* `test_fstring`: positions, error messages
 * `test_future`: offsets are wrong?
 * `test_grammar`: messages, a warning, a missing syntax error
 * `test_imp`: frozen modules need a `__spec__`
 * `test_io`:  issues
 * `test_multiprocessing_fork`: timeout, fork problem?
 * `test_named_expressions`: this is #3358
-* `test_os`: some fork problem?
+* `test_os`: something about os.dup2 is off
 * `test_syntax`: #3358
 * `test_thread`: message
 * `test_trace`: line number difference
 * `test_traceback`: line number difference
-* `test_importlib`: segfault?
+* `test_importlib`: segfault because of a c-extension __del__
 
 ## unclear
 
@@ -63,7 +62,6 @@
 * `test_repl` 
 * `test_runpy` : missing KeyboardInterrupt
 * `test_signal`
-* `test_socket`
 * `test_sqlite`
 * `test_ssl`
 * `test_struct`
@@ -75,7 +73,6 @@
 
 * `test_unittest`
 * `test_utf8_mode`
-* `test_venv`
 * `test_zlib`
 * `test_asyncio`
 * `test_warnings`
