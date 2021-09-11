@@ -51,7 +51,7 @@
 * `test_hashlib`
 * `test_idle`
 * `test_inspect`
-* `test_multibytecodec`
+* `test_multibytecodec` needs getstate, setstate https://bugs.python.org/issue33578
 * `test_multiprocessing_forkserver`
 * `test_multiprocessing_spawn`
 * `test_poll`
