@@ -1,4 +1,4 @@
-The following is a possible (and very definitely incomplete) roadmap to running rpython under python3. Needless to say there are many big unkowns here.
+The following is a possible (and very definitely incomplete) roadmap to running rpython under python3. Needless to say there are many big unkowns here. Note that these represent my own personal findings on this, rather than the opinions of any other pypy developers.
 
 If this is something deemed worth persuing - there are a few steps that could be taken:
 1.  Syntax all OK
