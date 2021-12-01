@@ -75,7 +75,7 @@ We should replace with `collections.MutableMapping`.
 ### Typing has less types
 
 We would need to replace `typing.ClassType` with `getattr(typing, "ClassType", type)`
-and `typing.NoneType` with `getattr(typing, "NoneType", type(None))`.
+and `typing.NoneType` with `getattr(typing, "NoneType", type(None))`, and possibly `TypeType` with `type`?.
 
 ### Iterator differences
 
