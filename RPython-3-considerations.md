@@ -72,6 +72,11 @@ We should remove these and replace with `repr`.
 
 We should replace with `collections.MutableMapping`.
 
+### Typing has less types
+
+We would need to replace `typing.ClassType` with `getattr(typing, "ClassType", type)`
+and `typing.NoneType` with `getattr(typing, "NoneType", type(None))`.
+
 ### Iterator differences
 
 We should use `__next__` rather than `next` to define iterators.
