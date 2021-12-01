@@ -72,10 +72,10 @@ We should remove these and replace with `repr`.
 
 We should replace with `collections.MutableMapping`.
 
-### Typing has less types
+### Types has less types
 
-We would need to replace `typing.ClassType` with `getattr(typing, "ClassType", type)`
-and `typing.NoneType` with `getattr(typing, "NoneType", type(None))`, and possibly `TypeType` with `type`?.
+We would need to replace `types.ClassType` with `getattr(types, "ClassType", type)`
+and `types.NoneType` with `getattr(types, "NoneType", type(None))`, and possibly `TypeType` with `type`?.
 
 ### Iterator differences
 
