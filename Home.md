@@ -1,4 +1,4 @@
-=  Welcome to PyPy Development Wiki =
+# Welcome to PyPy Development Wiki
 
 //Please keep in mind that this is a Wiki edited by external PyPy users.  Some information may be out of date.//
 
