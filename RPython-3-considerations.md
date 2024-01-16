@@ -16,7 +16,7 @@ We should use `from __future__ import print_function` in all files except those
 containing old-style print statement snippets for testing. We should also make the
 print function valid rpython for compatibility.
 
-- [x] PR pypy/pypy#4854
+- [x] [PR 4854](pypy/pypy#4854)
 
 ### Tuple arguments
 
