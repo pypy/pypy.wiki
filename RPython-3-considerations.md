@@ -10,11 +10,13 @@ If this is something deemed worth persuing - there are a few steps that could be
 
 In no particular order.
 
-### Print statement
+Print statement
 
 We should use `from __future__ import print_function` in all files except those
 containing old-style print statement snippets for testing. We should also make the
 print function valid rpython for compatibility.
+
+- [x] PR pypy/pypy#4854
 
 ### Tuple arguments
 
