@@ -1,6 +1,7 @@
 # Welcome to PyPy Development Wiki
 
-//Please keep in mind that this is a Wiki edited by external PyPy users.  Some information may be out of date.//
+> [!NOTE]
+> Please keep in mind that this is a Wiki edited by external PyPy users. Information may be out of date.
 
 * [[JitFriendliness]]
 
