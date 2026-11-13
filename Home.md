@@ -13,6 +13,8 @@
 
 * [[Cryptic RPython Error Messages|CrypticErrorMessages]]
 
+* [[RPython on Python 3]]
+
 * [[Adventures in cpyext compatibility|Adventures in cpyext compatibility (ended)]] a sort of blog about progress with numpy and cpyext, up to Oct 2016 and the release of PyPy2.7-v5.6
 
 * [[cpyext_2_-_cython and pandas]] Continuing the cpyext adventure with cython
