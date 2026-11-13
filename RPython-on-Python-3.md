@@ -1,5 +1,3 @@
-# RPython on Python 3
-
 The ultimate goal is to be able to translate PyPy with a Python 3 PyPy as the
 host, so that Python 2 is no longer needed to build PyPy (allowing us to drop
 support for PyPy 2.7). This work is currently tracked in [pypy/pypy#5601](https://github.com/pypy/pypy/issues/5601).
