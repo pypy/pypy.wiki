@@ -28,9 +28,13 @@ on Python 3 open, this will have to be fixed in the following milestones.
 Get a CI job that runs part of the tests on PyPy 3.11, starting from an allow-list
 and then growing it.
 
-This would require a `pytest` that supports Python 3. The currently vendored pytest 2.9 does not.
-Either we could drop the vendored copy for a pinned release that supports both hosts
-or carry two configurations for a while (a CI job could have a little step to switch it out).
+This needs a `pytest` that runs on Python 3. The currently vendored pytest
+3.10.1 supports Python 3, in principle, however fails to import
+because it bundles a Python 2 backport of `typing` that shadows the
+standard library one. But, with that out of the way it does run on PyPy 3.11
+(in a quick test), so an initial CI job may only need a small step to remove it
+on Python 3. (It won't work on CPython 3.12 and later, but that can be
+addressed in the future).
 
 We'd probably be able to start with tests that need no flow space,
 e.g `rpython/tool`, `rpython/tool/algo`, `rpython/config`, and `rarithmetic`,
