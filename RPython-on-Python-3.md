@@ -2,7 +2,17 @@ The ultimate goal is to be able to translate PyPy with a Python 3 PyPy as the
 host, so that Python 2 is no longer needed to build PyPy (allowing us to drop
 support for PyPy 2.7). This work is currently tracked in [pypy/pypy#5601](https://github.com/pypy/pypy/issues/5601).
 
-Importantly, RPython the *language* does not change in this plan.
+This has been attempted several times previously, and this plan learns
+from those attempts. The idea was originally discussed at length on pypy-dev
+in [April 2015](https://mail.python.org/pipermail/pypy-dev/2015-April/013321.html).
+A few years later, in 2020, it was attempted by Matti on the
+[`rpython3`](https://github.com/pypy/pypy/tree/branches/rpython3) branch.
+Oliver Margetts tried it a year later, but was also ultimately unsuccessful,
+however he wrote up his findings in the [RPython 3 considerations](https://github.com/pypy/pypy/wiki/RPython-3-considerations) document.
+Finally, this effort started with a thread by Ronny Pfannschmidt on pypy-dev in [August](https://mail.python.org/archives/list/pypy-dev@python.org/thread/CSYDZXNRPJTJUHRRXRJRCNSYY4AREIR3/) and [September](https://mail.python.org/archives/list/pypy-dev@python.org/thread/UMDQ2X4VNAJUVYVKCLKHP6EBT2VLCR3Y/) 2026.
+
+To guide this attempt, this plan has been prepared. Importantly,
+RPython the *language* does not change in this plan.
 What changes is the *host*, that is, the Python that runs the translation
 toolchain. This will temporarily make RPython a little messier,
 but will (hopefully) reduce the maintenance burden in the long run.
@@ -13,8 +23,8 @@ Some additional points:
 - Version checks are centralised in `rpython/tool/twothree.py`,
   and nowhere else (to ease tracking and future clean-up).
 
-This is a rough plan (if you could call it that ;-) based around some
-milestones below to track progress towards the ultimate goal.
+This rough plan (if you could call it that ;-) is based around some
+milestones listed below, to track progress towards the ultimate goal.
 
 ## Get evert module to import
 
