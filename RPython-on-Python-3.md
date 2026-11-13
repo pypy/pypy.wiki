@@ -39,6 +39,100 @@ Python 3 support, which is important here as this work will likely
 take some time. But, this is also where `str`/`bytes` and `int`/`long` questions
 first come into play, although I think in a place small enough to reason about.
 
+To get some idea about how this will go, I asked Claude to apply the remainder
+of Ronny's general 2 to 3 stack, and run the test suite.
+Here is a summary of the results:
+
+<details>
+
+**Note**: Lightly edited 🤖 text.
+
+Claude tried running the `rpython` test suite on PyPy 3.11 to see what a
+first CI subset could look like. This is a rough experiment, not a careful
+measurement.
+
+The setup was based on Ronny's stack up to and including the last general 2to3
+PR (so no Python 3 flow space), PyPy 3.11, and a modern pytest (9.2) in place of
+the vendored one. On top of that, it needed a few little patches: two import
+lines in `lltype.py` that the stack misses (these were recently added), converting
+the remaining `iteritems`/`iterkeys`/`itervalues` calls, `PYTHONPATH` set to the
+repo root, and the real `py` package installed.
+
+Modules that import on PyPy 3.11:
+
+| | Modules importing |
+|---|---|
+| `main` today | 285 of 1335 |
+| With the general 2to3 PRs | 1293 of 1323 |
+
+Test results overall (the x86 backend tests are not included, as their
+`conftest.py` does not load on a modern `pytest`):
+
+| | Count |
+|---|---|
+| Tests collected | 10,289 |
+| Passed | 2,514 (24%) |
+| Failed or errored | 7,775 |
+| Test files passing completely | 71 of 408 (757 tests) |
+
+By directory:
+
+| Directory | Passed | Failed/errored |
+|---|---|---|
+| `rtyper/tool` | 38 | 0 |
+| `translator/platform` | 16 | 1 |
+| `jit/codewriter` | 425 | 102 |
+| `jit/tl` | 55 | 5 |
+| `jit/tool` | 40 | 9 |
+| `tool` | 124 | 41 |
+| `translator/tool` | 11 | 3 |
+| `rtyper/lltypesystem` | 313 | 160 |
+| `rlib/unicodedata` | 32 | 18 |
+| `config` | 25 | 16 |
+| `rlib/parsing` | 254 | 187 |
+| `rlib/test` | 657 | 681 |
+| `flowspace` | 51 | 103 |
+| `rlib/rstruct` | 31 | 66 |
+| `jit/backend/llsupport` | 46 | 268 |
+| `jit/metainterp` | 252 | 2,449 |
+| `annotator` | 32 | 651 |
+| `rtyper/test` | 35 | 899 |
+| `memory` | 20 | 926 |
+| `translator/c` | 21 | 765 |
+| `translator/backendopt` | 7 | 174 |
+| `translator/test` | 10 | 64 |
+| `jit/backend/llgraph` | 8 | 134 |
+
+The most common causes of failure:
+
+| Failures | Cause |
+|---|---|
+| 4,780 | `ord()` given an int in `flowspace/bytecode.py`: the flow space reading Python 3 bytecode |
+| 926 | `.sort()` on a dict items view |
+| 264 | indexing `dict.keys()` |
+| 254 | `len()` or indexing on `map`/`filter` |
+| 232 | `/` on ints giving a float |
+| 163 | C compilation errors in test setup (not looked into) |
+
+Some thoughts based on this:
+
+- A file-level allow-list is possible as soon as the general 2to3 PRs are in,
+  mostly in `tool`, `jit/codewriter`, `jit/tl`, `rtyper/tool`, `rtyper/lltypesystem`,
+  `translator/platform` and parts of `rlib`.
+- Close to half of all tests (46%) fail at the same place, the first time anything
+  asks for a flow graph. So `annotator`, `rtyper/test`, `jit/metainterp`,
+  `memory` and `translator/c` wait on the flow space (as expected).
+- The remaining causes are small mechanical fixes, but fixing one mostly reveals
+  the next: converting every `iteritems` call moved only 13 tests to passing.
+  I would not expect the subset to grow much beyond the directories above until
+  the flow space works.
+- For CI we need a decision on pytest: the vendored copy does not import on
+  Python 3 at all. Temporarily, we could apply patches in the CI to run these tests
+  with a modern `pytest`, to not disrupt work.
+
+</details>
+
+
 ## The flow space on PyPy 3.11
 
 The flow space is the one component that reads the host's bytecode, so it is
